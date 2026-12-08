@@ -139,7 +139,8 @@ function About() {
 
               <h1 className="font-display-lg text-display-lg-mobile lg:text-display-lg text-on-surface tracking-tight mb-6">
                 A Smarter Way to Build Your{" "}
-                <span className="bg-linear-to-r from-primary to-secondary-container bg-clip-text text-transparent">
+                <br></br>
+                <span className="text-blue-500 font-semibold">
                   Digital Presence.
                 </span>
               </h1>

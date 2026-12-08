@@ -1,10 +1,45 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
 
 function Insights() {
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState("all");
   const [newsletterSubmitted, setNewsletterSubmitted] = useState(false);
+
+  useEffect(() => {
+    const title = "Technology Insights & Engineering Guides | TRIONCE";
+    const description =
+      "Explore practical insights on cloud architecture, generative AI, FinOps, cybersecurity, modern frontend development and software engineering from TRIONCE.";
+
+    document.title = title;
+
+    const setMeta = (key, content, attribute = "name") => {
+      let element = document.querySelector(`meta[${attribute}="${key}"]`);
+      if (!element) {
+        element = document.createElement("meta");
+        element.setAttribute(attribute, key);
+        document.head.appendChild(element);
+      }
+      element.setAttribute("content", content);
+    };
+
+    setMeta("description", description);
+    setMeta("og:title", title, "property");
+    setMeta("og:description", description, "property");
+    setMeta("og:type", "website", "property");
+    setMeta("og:url", "https://trionce.in/insights", "property");
+    setMeta("og:site_name", "TRIONCE", "property");
+    setMeta("twitter:card", "summary_large_image");
+    setMeta("twitter:title", title);
+    setMeta("twitter:description", description);
+
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.rel = "canonical";
+      document.head.appendChild(canonical);
+    }
+    canonical.href = "https://trionce.in/insights";
+  }, []);
 
   return (
     <>
@@ -21,7 +56,7 @@ function Insights() {
                   Research, Architecture & Engineering Insights
                 </span>
                 <span className="hidden sm:inline-block font-label-sm text-label-sm text-outline ">
-                  SYS.VOL_2025 // PEER_VERIFIED
+                  PRACTICAL GUIDES // TECHNOLOGY
                 </span>
               </div>
 
@@ -31,9 +66,7 @@ function Insights() {
                     Navigating Enterprise Tech Frontiers with Rigor.
                   </h1>
                   <p className="font-body-lg text-body-lg text-on-surface-variant max-w-3xl leading-relaxed">
-                    Original research, architectural blueprints, cloud economics
-                    benchmarks, and quarterly technology radars authored by TRIO
-                    Principal Architects and Engineering Fellows.
+                    Explore practical perspectives, technical explainers and implementation considerations across modern software, cloud platforms, AI and digital product engineering.
                   </p>
                 </div>
                 <div className="lg:col-span-4 flex lg:justify-end">
@@ -48,7 +81,7 @@ function Insights() {
                         Standard of Rigor
                       </div>
                       <div className="font-body-sm text-body-sm text-on-surface-variant">
-                        Reproducible Code & Verified Data
+                        Practical Concepts & Technical Guidance
                       </div>
                     </div>
                   </div>
@@ -71,6 +104,10 @@ function Insights() {
                   <button
                     className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 bg-primary text-on-primary rounded-lg font-label-lg text-label-lg transition hover:bg-primary-container shadow-sm"
                     type="button"
+                    onClick={() => {
+                      setSearchQuery("");
+                      setActiveCategory("all");
+                    }}
                   >
                     <span>Filter</span>
                     <span className="material-symbols-outlined text-[16px]">
@@ -135,46 +172,46 @@ function Insights() {
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-6">
                 <div className="p-5 bg-surface-container-lowest rounded-xl shadow-sm flex flex-col gap-1">
                   <div className="text-headline-lg font-headline-lg text-primary tracking-tight">
-                    50+
+                    Explore
                   </div>
                   <div className="font-label-lg text-label-lg text-on-surface">
-                    Research Papers
+                    Technical Topics
                   </div>
                   <div className="font-body-sm text-body-sm text-on-surface-variant">
-                    Archived technical white papers & code
+                    Guides across modern technology domains
                   </div>
                 </div>
                 <div className="p-5 bg-surface-container-lowest rounded-xl shadow-sm flex flex-col gap-1">
                   <div className="text-headline-lg font-headline-lg text-primary tracking-tight">
-                    120k+
+                    Build
                   </div>
                   <div className="font-label-lg text-label-lg text-on-surface">
-                    CTO & VP Readers
+                    Better Decisions
                   </div>
                   <div className="font-body-sm text-body-sm text-on-surface-variant">
-                    Global technology executive subscribers
+                    Understand trade-offs before choosing a solution
                   </div>
                 </div>
                 <div className="p-5 bg-surface-container-lowest rounded-xl shadow-sm flex flex-col gap-1">
                   <div className="text-headline-lg font-headline-lg text-secondary tracking-tight">
-                    Q1 '25
+                    Learn
                   </div>
                   <div className="font-label-lg text-label-lg text-on-surface">
-                    Tech Radar Active
+                    Emerging Technologies
                   </div>
                   <div className="font-body-sm text-body-sm text-on-surface-variant">
-                    40 evaluated frameworks & runtime engines
+                    Explore tools, platforms and engineering approaches
                   </div>
                 </div>
                 <div className="p-5 bg-surface-container-lowest rounded-xl shadow-sm flex flex-col gap-1">
                   <div className="text-headline-lg font-headline-lg text-primary tracking-tight">
-                    100%
+                    Apply
                   </div>
                   <div className="font-label-lg text-label-lg text-on-surface">
-                    Peer-Reviewed
+                    Practical Learning
                   </div>
                   <div className="font-body-sm text-body-sm text-on-surface-variant">
-                    Real production workloads & latency metrics
+                    Turn technical concepts into informed next steps
                   </div>
                 </div>
               </div>
@@ -207,8 +244,8 @@ function Insights() {
                       </defs>
                       <rect
                         fill="url(#grid-dots)"
-                        height="100%"
-                        width="100%"
+                        height="Apply"
+                        width="Apply"
                       ></rect>
                     </svg>
                   </div>
@@ -217,10 +254,10 @@ function Insights() {
                       <span className="material-symbols-outlined text-[16px] text-secondary-container">
                         schema
                       </span>
-                      Production Case Study #408
+                      ILLUSTRATIVE ARCHITECTURE
                     </span>
                     <span className="font-mono text-xs text-on-primary-container tracking-wider">
-                      LATENCY: 4.8ms P99
+                      ILLUSTRATIVE FLOW
                     </span>
                   </div>
 
@@ -230,7 +267,7 @@ function Insights() {
                         High-Throughput Partition Architecture
                       </span>
                       <span className="font-mono text-xs text-secondary-container">
-                        15,000 TPS Target
+                        EVENT-DRIVEN DESIGN
                       </span>
                     </div>
 
@@ -354,16 +391,16 @@ function Insights() {
                     <div className="flex items-center justify-between text-xs text-on-primary-container pt-2">
                       <span className="flex items-center gap-1">
                         <span className="w-2 h-2 rounded-full bg-secondary-container"></span>{" "}
-                        Zero Data Loss (RPO=0)
+                        Reliable message handling
                       </span>
-                      <span>Multi-Region Active-Active</span>
+                      <span>Distributed service design</span>
                     </div>
                   </div>
                   <div className="relative z-10 flex items-center justify-between text-xs text-on-primary-container">
                     <span>
-                      Production Deployment: Tier-1 Swiss Custody Bank
+                      Conceptual architecture example
                     </span>
-                    <span className="font-mono">BENCH_ID: KFK-GO-2025</span>
+                    <span className="font-mono">TOPIC: EVENT-DRIVEN SYSTEMS</span>
                   </div>
                 </div>
 
@@ -371,64 +408,55 @@ function Insights() {
                   <div className="flex flex-col gap-4">
                     <div className="flex items-center gap-2">
                       <span className="px-2.5 py-1 bg-surface-container text-primary font-label-sm text-label-sm uppercase tracking-wider rounded-lg">
-                        2025 Enterprise Tech Radar
+                        Architecture Guide
                       </span>
                       <span className="text-on-surface-variant font-label-sm text-label-sm">
-                        • 18 Min Read
+                        • Architecture Guide
                       </span>
                     </div>
                     <h2 className="font-headline-lg text-headline-lg text-on-surface tracking-tight leading-snug">
-                      Deconstructing Monolithic Core Banking: Event-Driven Kafka
-                      Topologies & Sub-10ms Settlement at Scale
+                      Understanding Event-Driven Architecture with Kafka and Microservices
                     </h2>
                     <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-                      A comprehensive architectural post-mortem on decomposing a
-                      15-year-old core banking ledger into autonomous Go
-                      microservices, handling 15,000 TPS with zero-downtime
-                      blue/green cutover and audited multi-region ledger
-                      replication.
+                      An overview of how event-driven systems use message brokers, independent services and asynchronous communication. Consider partitioning, message ordering, retries, observability and data consistency when designing a distributed application.
                     </p>
 
                     <div className="grid grid-cols-3 gap-3 my-2 p-3 bg-surface-container-low rounded-lg">
                       <div>
                         <div className="font-headline-sm text-headline-sm text-primary font-bold">
-                          15k
+                          Kafka
                         </div>
                         <div className="font-label-sm text-label-sm text-on-surface-variant">
-                          Sustained TPS
+                          Event Streaming
                         </div>
                       </div>
                       <div>
                         <div className="font-headline-sm text-headline-sm text-primary font-bold">
-                          &lt; 4.8ms
+                          Async
                         </div>
                         <div className="font-label-sm text-label-sm text-on-surface-variant">
-                          P99 Latency
+                          Communication
                         </div>
                       </div>
                       <div>
                         <div className="font-headline-sm text-headline-sm text-primary font-bold">
-                          0.00%
+                          Design
                         </div>
                         <div className="font-label-sm text-label-sm text-on-surface-variant">
-                          Cutover Downtime
+                          Considerations
                         </div>
                       </div>
                     </div>
                   </div>
                   <div className="pt-6 border-t border-outline-variant/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                     <div className="flex items-center gap-3">
-                      <img
-                        className="w-11 h-11 rounded-full object-cover shadow-sm"
-                        data-alt="Close up professional editorial portrait of Dr Elena Rostova, European female CTO in navy blazer with glasses, sophisticated engineering executive studio setting"
-                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYnnsasoJUfCNHSMMyLBC6xvfjUyUpMORewWiUJO35OV6ciVKUysChrHpkzz9zkBOEeQzhntB9x15jlmmikm-N7UfW7qoGmZJoUjFjiEraKyhLxzy7GOTMRZse1s7CmlEeoEY-GbCq3ZrfKEgLlEMMIbkH_L6sJl-D59bb8q_gds72FN0Sg0PU9s7a8g9_gaKTFqg5EEjbgaAV4J6aRl3vqeQW9KDjIiHOBCn2wKY"
-                      />
+                      
                       <div>
                         <div className="font-label-lg text-label-lg text-on-surface">
-                          Dr. Elena Rostova
+                          TRIONCE Editorial
                         </div>
                         <div className="font-body-sm text-body-sm text-on-surface-variant">
-                          CTO & Head of AI · Feb 2025
+                          Technology Insights
                         </div>
                       </div>
                     </div>
@@ -436,19 +464,19 @@ function Insights() {
                     <div className="flex items-center gap-2">
                       <a
                         className="inline-flex items-center gap-1.5 px-3 py-2 bg-surface-container text-primary font-label-sm text-label-sm rounded-lg hover:bg-surface-container-high transition"
-                        href="#"
-                        title="Download Full Blueprint"
+                        href="/contact"
+                        title="Discuss this topic"
                       >
                         <span className="material-symbols-outlined text-lg">
                           download
                         </span>
-                        <span>Blueprint (PDF)</span>
+                        <span>Explore Services</span>
                       </a>
                       <a
                         className="inline-flex items-center gap-1.5 px-4 py-2 bg-primary text-on-primary font-label-lg text-label-lg rounded-lg hover:bg-primary-container transition shadow-sm"
-                        href="#"
+                        href="/contact"
                       >
-                        <span>Read Deep-Dive</span>
+                        <span>Contact TRIONCE</span>
                         <span className="material-symbols-outlined text-[16px]">
                           arrow_forward
                         </span>
@@ -465,16 +493,14 @@ function Insights() {
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
                 <div>
                   <div className="font-label-sm text-label-sm text-primary uppercase tracking-wider mb-2 font-semibold">
-                    Peer-Reviewed Blueprints
+                    Practical Learning Blueprints
                   </div>
                   <h2 className="font-headline-lg text-headline-lg text-on-surface tracking-tight">
-                    Curated Insight Streams
+                    Explore Technology Insights
                   </h2>
                 </div>
                 <p className="font-body-md text-body-md text-on-surface-variant max-w-md">
-                  Field-tested architectural post-mortems, benchmark
-                  regressions, and executive playbooks designed for
-                  mission-critical software.
+                  Explore introductory guides and practical considerations for teams planning, building and improving digital products.
                 </p>
               </div>
 
@@ -486,7 +512,7 @@ function Insights() {
                     display:
                       (activeCategory === "all" || activeCategory === "ai") &&
                       (!searchQuery ||
-                        "generative ai & llms 14 min read accuracy: 98.4% evaluating enterprise rag architectures: hybrid vector search vs. fine-tuned slms in high-compliance enclaves direct empirical comparison between langchain/llamaindex vector retrievers and specialized 8b parameter models for offline air-gapped sovereign environments. vm vikram malhotra ceo & enterprise architect read chevron_right".includes(
+                        "generative ai & llms 14 min read RAG concepts evaluating enterprise rag architectures: hybrid vector search vs. fine-tuned slms in high-compliance enclaves direct empirical comparison between langchain/llamaindex vector retrievers and specialized 8b parameter models for offline air-gapped sovereign environments. vm vikram malhotra ceo & enterprise architect read chevron_right".includes(
                           searchQuery.toLowerCase(),
                         ))
                         ? "flex"
@@ -499,46 +525,43 @@ function Insights() {
                         Generative AI & LLMs
                       </span>
                       <span className="font-label-sm text-label-sm text-on-surface-variant">
-                        14 Min Read
+                        AI Guide
                       </span>
                     </div>
                     <div className="relative w-full h-44 rounded-lg overflow-hidden bg-surface-container-low">
                       <img
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-                        data-alt="Digital concept illustration of vector search embeddings and dense neural network clusters illuminated in deep cobalt blue and cyan high-tech abstract style"
+                        alt="Digital concept illustration of vector search embeddings and dense neural network clusters illuminated in deep cobalt blue and cyan high-tech abstract style"
                         src="https://lh3.googleusercontent.com/aida-public/AB6AXuADriK4_pW2Wngqi7yQxejOl22vdh6pI431gSmAubmEuGiCsGJmgUSIaoI4BuZGSCmUXTy3AF_z3FkgowNYzTyG5_8QsMWZBJybQnVNcJt1aR-ghzZnOspofbMDVZ4r0E-nFM4Lyi7NfIoVV10tOXupehJFVn3JqznACqpxMlnoLl9B6A4RWbUvLBrbHTwzx71Lv9X4Y-hX4vR0eg0Hvvw2AZHTEphOzBAMtHYJpqE"
                       />
                       <div className="absolute bottom-2 right-2 bg-on-surface/80 backdrop-blur-sm text-surface px-2 py-0.5 rounded font-mono text-[10px]">
-                        ACCURACY: 98.4%
+                        RAG CONCEPT
                       </div>
                     </div>
                     <h3 className="card-title font-headline-sm text-headline-sm text-on-surface leading-snug line-clamp-2 hover:text-primary transition cursor-pointer">
-                      Evaluating Enterprise RAG Architectures: Hybrid Vector
-                      Search vs. Fine-Tuned SLMs in High-Compliance Enclaves
+                      Understanding Retrieval-Augmented Generation (RAG) for Business Applications
                     </h3>
                     <p className="card-excerpt font-body-sm text-body-sm text-on-surface-variant line-clamp-3">
-                      Direct empirical comparison between LangChain/LlamaIndex
-                      vector retrievers and specialized 8B parameter models for
-                      offline air-gapped sovereign environments.
+                      Learn how retrieval, embeddings and language models can work together to ground AI-generated responses in relevant information.
                     </p>
                   </div>
                   <div className="pt-6 mt-4 border-t border-outline-variant/30 flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <div className="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-label-sm text-label-sm font-bold">
-                        VM
-                      </div>
+                      
                       <div className="flex flex-col">
                         <span className="card-author font-label-sm text-label-sm text-on-surface">
-                          Vikram Malhotra
+                          TRIONCE Editorial
                         </span>
                         <span className="text-[11px] text-on-surface-variant">
-                          CEO & Enterprise Architect
+                          AI & Application Development
                         </span>
                       </div>
                     </div>
                     <a
                       className="inline-flex items-center text-primary font-label-sm text-label-sm hover:underline"
-                      href="#"
+                      href="/contact"
                     >
                       <span>Read</span>
                       <span className="material-symbols-outlined text-[16px] ml-0.5">
@@ -556,7 +579,7 @@ function Insights() {
                       (activeCategory === "all" ||
                         activeCategory === "cloud") &&
                       (!searchQuery ||
-                        "cloud economics 11 min read savings: $412k/yr finops in multi-region kubernetes: how we eliminated 42% of aws compute waste across 120 pods implementing karpenter autoscaling, graviton instance migration, and automated horizontal pod autoscaler (hpa) right-sizing for high-availability enterprise services. as ananya sen head of global operations read chevron_right".includes(
+                        "cloud economics 11 min read cloud cost optimization finops in multi-region kubernetes: cloud cost visibility and resource optimization implementing karpenter autoscaling, graviton instance migration, and automated horizontal pod autoscaler (hpa) right-sizing for high-availability enterprise services. as ananya sen head of global operations read chevron_right".includes(
                           searchQuery.toLowerCase(),
                         ))
                         ? "flex"
@@ -569,46 +592,43 @@ function Insights() {
                         Cloud Economics
                       </span>
                       <span className="font-label-sm text-label-sm text-on-surface-variant">
-                        11 Min Read
+                        Cloud Guide
                       </span>
                     </div>
                     <div className="relative w-full h-44 rounded-lg overflow-hidden bg-surface-container-low">
                       <img
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-                        data-alt="Modern server room telemetry screen displaying cloud computing cost graphs and Kubernetes pod nodes glowing with cool blue LED lighting"
+                        alt="Modern server room telemetry screen displaying cloud computing cost graphs and Kubernetes pod nodes glowing with cool blue LED lighting"
                         src="https://lh3.googleusercontent.com/aida-public/AB6AXuBa4J_y-LbZMhEGMaG5XjHKw9Qa4n6YbWjvJE_tLP8J7LCA1flcT0IQxsZJWKkfMRQ7UogQH8GKwZO6YjC-IaestUHln0tkOSspU7tN-zrTpRzOxqopC-XQIGzo44YGuhXdhGFwWQ19kFxMGhpPBObg6uEpAMcyyqeMN_J0ACVPL_O9e-Q9mxHTY_P0W5IV6bkOob0AvwbL8GST6xe-l8I3QL7TWuiWqm65ikXDjRg"
                       />
                       <div className="absolute bottom-2 right-2 bg-on-surface/80 backdrop-blur-sm text-secondary-container px-2 py-0.5 rounded font-mono text-[10px]">
-                        SAVINGS: $412K/YR
+                        FINOPS CONCEPT
                       </div>
                     </div>
                     <h3 className="card-title font-headline-sm text-headline-sm text-on-surface leading-snug line-clamp-2 hover:text-primary transition cursor-pointer">
-                      FinOps in Multi-Region Kubernetes: How We Eliminated 42%
-                      of AWS Compute Waste Across 120 Pods
+                      Cloud Cost Optimization: FinOps Practices for Growing Applications
                     </h3>
                     <p className="card-excerpt font-body-sm text-body-sm text-on-surface-variant line-clamp-3">
-                      Implementing Karpenter autoscaling, Graviton instance
-                      migration, and automated horizontal pod autoscaler (HPA)
-                      right-sizing for high-availability enterprise services.
+                      Understand cloud cost visibility, resource sizing, autoscaling and usage monitoring to make infrastructure spending easier to manage.
                     </p>
                   </div>
                   <div className="pt-6 mt-4 border-t border-outline-variant/30 flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <div className="w-8 h-8 rounded-full bg-secondary/10 text-secondary flex items-center justify-center font-label-sm text-label-sm font-bold">
-                        AS
-                      </div>
+                      
                       <div className="flex flex-col">
                         <span className="card-author font-label-sm text-label-sm text-on-surface">
-                          Ananya Sen
+                          TRIONCE Editorial
                         </span>
                         <span className="text-[11px] text-on-surface-variant">
-                          Head of Global Operations
+                          Cloud Architecture
                         </span>
                       </div>
                     </div>
                     <a
                       className="inline-flex items-center text-primary font-label-sm text-label-sm hover:underline"
-                      href="#"
+                      href="/contact"
                     >
                       <span>Read</span>
                       <span className="material-symbols-outlined text-[16px] ml-0.5">
@@ -626,7 +646,7 @@ function Insights() {
                       (activeCategory === "all" ||
                         activeCategory === "frontend") &&
                       (!searchQuery ||
-                        "modern frontends 16 min read ttfb: 38ms global edge rendering at scale: benchmarking next.js 15, qwik, and remix on global cdns for tier-1 retail stress-testing streaming ssr, resumability, and optimistic cache warming against 2.5 million synthetic user sessions across 14 geographical regions. ms marcus sterling vp of product read chevron_right".includes(
+                        "modern frontends 16 min read frontend rendering approaches edge rendering at scale: benchmarking next.js 15, qwik, and remix on global cdns for tier-1 retail stress-testing streaming ssr, resumability, and optimistic cache warming against frontend rendering and delivery approaches. ms marcus sterling vp of product read chevron_right".includes(
                           searchQuery.toLowerCase(),
                         ))
                         ? "flex"
@@ -639,46 +659,43 @@ function Insights() {
                         Modern Frontends
                       </span>
                       <span className="font-label-sm text-label-sm text-on-surface-variant">
-                        16 Min Read
+                        Frontend Guide
                       </span>
                     </div>
                     <div className="relative w-full h-44 rounded-lg overflow-hidden bg-surface-container-low">
                       <img
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-                        data-alt="Editorial visual of modern high performance browser runtime and mobile UI render benchmarks showing millisecond response times and sleek responsive code windows"
+                        alt="Editorial visual of modern high performance browser runtime and mobile UI render benchmarks showing millisecond response times and sleek responsive code windows"
                         src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_4TvGhPXF8EiUYz1z2U6RW-Nvb4uL6comxsru2u6JACUnVdTekvkQWocaWOBLg2VYWk5pPMQUoAfzN7WhDpBLuWM1W8lwRQHWbq3uamedycX9d8tcs88hEinTrf-55hoqBBJuF_FLxvx0wokqrrpCdnMKKlV2T7yt5RVJA0eoAkPg-6QWaIgZopjB08Q9L07jcMmur7yZT1qGO0qGbj0qN41DnazNWNmct3Ibm7g"
                       />
                       <div className="absolute bottom-2 right-2 bg-on-surface/80 backdrop-blur-sm text-surface px-2 py-0.5 rounded font-mono text-[10px]">
-                        TTFB: 38ms GLOBAL
+                        FRONTEND CONCEPT
                       </div>
                     </div>
                     <h3 className="card-title font-headline-sm text-headline-sm text-on-surface leading-snug line-clamp-2 hover:text-primary transition cursor-pointer">
-                      Edge Rendering at Scale: Benchmarking Next.js 15, Qwik,
-                      and Remix on Global CDNs for Tier-1 Retail
+                      Modern Frontend Development: Comparing Rendering Approaches
                     </h3>
                     <p className="card-excerpt font-body-sm text-body-sm text-on-surface-variant line-clamp-3">
-                      Stress-testing streaming SSR, resumability, and optimistic
-                      cache warming against 2.5 million synthetic user sessions
-                      across 14 geographical regions.
+                      Explore client-side rendering, server-side rendering, static generation and the trade-offs that influence frontend performance and user experience.
                     </p>
                   </div>
                   <div className="pt-6 mt-4 border-t border-outline-variant/30 flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <div className="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-label-sm text-label-sm font-bold">
-                        MS
-                      </div>
+                      
                       <div className="flex flex-col">
                         <span className="card-author font-label-sm text-label-sm text-on-surface">
-                          Marcus Sterling
+                          TRIONCE Editorial
                         </span>
                         <span className="text-[11px] text-on-surface-variant">
-                          VP of Product
+                          Web Development
                         </span>
                       </div>
                     </div>
                     <a
                       className="inline-flex items-center text-primary font-label-sm text-label-sm hover:underline"
-                      href="#"
+                      href="/contact"
                     >
                       <span>Read</span>
                       <span className="material-symbols-outlined text-[16px] ml-0.5">
@@ -696,7 +713,7 @@ function Insights() {
                       (activeCategory === "all" ||
                         activeCategory === "security") &&
                       (!searchQuery ||
-                        "security & mesh 21 min read strict mtls zero-trust architecture for hipaa & pci-dss: auditing service-to-service mtls in istio service mesh practical blueprint for cryptographic spiffe/spire microsegmentation, automated certificate rotators, and zero-knowledge ingress proxy logging. dv david vance staff security architect read chevron_right".includes(
+                        "security & mesh 21 min read zero-trust security principles: auditing service-to-service mtls in istio service mesh practical blueprint for cryptographic spiffe/spire microsegmentation, automated certificate rotators, and zero-knowledge ingress proxy logging. dv david vance staff security architect read chevron_right".includes(
                           searchQuery.toLowerCase(),
                         ))
                         ? "flex"
@@ -709,46 +726,43 @@ function Insights() {
                         Security & Mesh
                       </span>
                       <span className="font-label-sm text-label-sm text-on-surface-variant">
-                        21 Min Read
+                        Security Guide
                       </span>
                     </div>
                     <div className="relative w-full h-44 rounded-lg overflow-hidden bg-surface-container-low">
                       <img
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-                        data-alt="Conceptual cryptographic security visual with glowing digital identity tokens and TLS handshake network nodes in technical cobalt and steel aesthetics"
+                        alt="Conceptual cryptographic security visual with glowing digital identity tokens and TLS handshake network nodes in technical cobalt and steel aesthetics"
                         src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvciAJ0g0OCuoCDiMG2sXA1OolYy6Jfx7yys902WuMFGl3WoB6NsRM9PCswFKSV9r06bUKvJowaNLZn7w8rXX2rXt4AI5x3MZfWEy8qprAXMpBp-ClNqcxIkZ_N11B3uu34h-AUiOt6isR9k2irI8fqyD4rI6qgv9YGG7lAQRkcHDE0QkWzPbPH3yZ301ImtfNCaFEK9d7mFjdBvi-Sa0AHjlSc5Tuvd-7xsL53yI"
                       />
                       <div className="absolute bottom-2 right-2 bg-on-surface/80 backdrop-blur-sm text-secondary-container px-2 py-0.5 rounded font-mono text-[10px]">
-                        STRICT mTLS
+                        SECURITY CONCEPT
                       </div>
                     </div>
                     <h3 className="card-title font-headline-sm text-headline-sm text-on-surface leading-snug line-clamp-2 hover:text-primary transition cursor-pointer">
-                      Zero-Trust Architecture for HIPAA & PCI-DSS: Auditing
-                      Service-to-Service mTLS in Istio Service Mesh
+                      Zero-Trust Security: Identity, Access and Service Communication
                     </h3>
                     <p className="card-excerpt font-body-sm text-body-sm text-on-surface-variant line-clamp-3">
-                      Practical blueprint for cryptographic SPIFFE/SPIRE
-                      microsegmentation, automated certificate rotators, and
-                      zero-knowledge ingress proxy logging.
+                      Review the principles behind least-privilege access, service identity, mutual TLS and secure communication between application components.
                     </p>
                   </div>
                   <div className="pt-6 mt-4 border-t border-outline-variant/30 flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <div className="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-label-sm text-label-sm font-bold">
-                        DV
-                      </div>
+                      
                       <div className="flex flex-col">
                         <span className="card-author font-label-sm text-label-sm text-on-surface">
-                          David Vance
+                          TRIONCE Editorial
                         </span>
                         <span className="text-[11px] text-on-surface-variant">
-                          Staff Security Architect
+                          Security & Infrastructure
                         </span>
                       </div>
                     </div>
                     <a
                       className="inline-flex items-center text-primary font-label-sm text-label-sm hover:underline"
-                      href="#"
+                      href="/contact"
                     >
                       <span>Read</span>
                       <span className="material-symbols-outlined text-[16px] ml-0.5">
@@ -766,7 +780,7 @@ function Insights() {
                       (activeCategory === "all" ||
                         activeCategory === "cloud") &&
                       (!searchQuery ||
-                        "data & iot edge 13 min read inference: 12ms edge computer vision with tensorrt: real-time anomaly detection on industrial shop floors deploying quantised yolov10 models to edge gateways with zero external internet dependencies, achieving 99.8% micro-defect recognition at 60 fps. ks kinetix squad iot & robotics research read chevron_right".includes(
+                        "data & iot edge 13 min read inference: 12ms edge computer vision with tensorrt: real-time anomaly detection on industrial shop floors deploying quantised yolov10 models to edge gateways with zero external internet dependencies, achieving edge computer vision concepts. ks kinetix squad iot & robotics research read chevron_right".includes(
                           searchQuery.toLowerCase(),
                         ))
                         ? "flex"
@@ -779,46 +793,43 @@ function Insights() {
                         Data & IoT Edge
                       </span>
                       <span className="font-label-sm text-label-sm text-on-surface-variant">
-                        13 Min Read
+                        Edge AI Guide
                       </span>
                     </div>
                     <div className="relative w-full h-44 rounded-lg overflow-hidden bg-surface-container-low">
                       <img
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-                        data-alt="Industrial robotic production line monitored by augmented reality computer vision telemetry screens in a pristine smart factory facility"
+                        alt="Industrial robotic production line monitored by augmented reality computer vision telemetry screens in a pristine smart factory facility"
                         src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpkos_FEvitM5CjVlcEL56OL6CE9FEhaYbjK3ddkhZbHs245U86Q-oNSMqmEGMhySy2t3grlXx1mdp6jgF32k6b4Lh11WbwxOM8dKaNq____uzlIMVi5clYVkAnwai0DJBK5S7kmwMKq6vL-SvMqyxBzl6h36EoC9ON-uxM_KXv5JJ_VVGZC4fCFniEaVd7pNQHIkyKs_jrMW8maGn-hTN5id4ijFl7c_TIPWbsEY"
                       />
                       <div className="absolute bottom-2 right-2 bg-on-surface/80 backdrop-blur-sm text-surface px-2 py-0.5 rounded font-mono text-[10px]">
-                        INFERENCE: 12ms
+                        EDGE AI CONCEPT
                       </div>
                     </div>
                     <h3 className="card-title font-headline-sm text-headline-sm text-on-surface leading-snug line-clamp-2 hover:text-primary transition cursor-pointer">
-                      Edge Computer Vision with TensorRT: Real-Time Anomaly
-                      Detection on Industrial Shop Floors
+                      Edge AI and Computer Vision: An Introduction
                     </h3>
                     <p className="card-excerpt font-body-sm text-body-sm text-on-surface-variant line-clamp-3">
-                      Deploying quantised YOLOv10 models to edge gateways with
-                      zero external internet dependencies, achieving 99.8%
-                      micro-defect recognition at 60 FPS.
+                      Learn how computer vision models can process image data near its source, and consider deployment, hardware, latency and monitoring requirements.
                     </p>
                   </div>
                   <div className="pt-6 mt-4 border-t border-outline-variant/30 flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <div className="w-8 h-8 rounded-full bg-secondary/10 text-secondary flex items-center justify-center font-label-sm text-label-sm font-bold">
-                        KS
-                      </div>
+                      
                       <div className="flex flex-col">
                         <span className="card-author font-label-sm text-label-sm text-on-surface">
-                          Kinetix Squad
+                          TRIONCE Editorial
                         </span>
                         <span className="text-[11px] text-on-surface-variant">
-                          IoT & Robotics Research
+                          AI & Emerging Technology
                         </span>
                       </div>
                     </div>
                     <a
                       className="inline-flex items-center text-primary font-label-sm text-label-sm hover:underline"
-                      href="#"
+                      href="/contact"
                     >
                       <span>Read</span>
                       <span className="material-symbols-outlined text-[16px] ml-0.5">
@@ -849,46 +860,43 @@ function Insights() {
                         Engineering Culture
                       </span>
                       <span className="font-label-sm text-label-sm text-on-surface-variant">
-                        9 Min Read
+                        Engineering Guide
                       </span>
                     </div>
                     <div className="relative w-full h-44 rounded-lg overflow-hidden bg-surface-container-low">
                       <img
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-                        data-alt="Modern collaborative tech engineering squad working around dual screen workstations in an architectural glass office with system architecture diagrams"
+                        alt="Modern collaborative tech engineering squad working around dual screen workstations in an architectural glass office with system architecture diagrams"
                         src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWVhj3YRdDbvrdsZuL6Fp_6j32ADF-a82AzCa5ildmGriiLS27SbXctvrex-4MJZEkxdJLRDDhOoY5qHNTiRsdsYkEo_2P1DTvla-q5o87N8cpV48VHw1qPnCw0lFaMtoNVyyhuv3J52kknhFbUF_sLnozA9gf9sX1LE3wfpUBdoAL1re0r0ZEHxFPJlAO1MTNuCZgpgQLDw5e-MvuGCOecHNzx9wNuzUgWMAisM8"
                       />
                       <div className="absolute bottom-2 right-2 bg-on-surface/80 backdrop-blur-sm text-surface px-2 py-0.5 rounded font-mono text-[10px]">
-                        CADENCE: 14 DAYS
+                        TEAM WORKFLOW
                       </div>
                     </div>
                     <h3 className="card-title font-headline-sm text-headline-sm text-on-surface leading-snug line-clamp-2 hover:text-primary transition cursor-pointer">
-                      The 2-Week Production Cadence: How High-Assurance Squads
-                      Eliminate Deployment Fear and Bureaucracy
+                      Building a Reliable Software Delivery Workflow
                     </h3>
                     <p className="card-excerpt font-body-sm text-body-sm text-on-surface-variant line-clamp-3">
-                      Replacing 60-page change review board approvals with
-                      automated canary verification, contractual schema checks,
-                      and feature toggle guardrails.
+                      Explore code reviews, automated testing, staged releases, monitoring and rollback planning as parts of a dependable development process.
                     </p>
                   </div>
                   <div className="pt-6 mt-4 border-t border-outline-variant/30 flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <div className="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-label-sm text-label-sm font-bold">
-                        PL
-                      </div>
+                      
                       <div className="flex flex-col">
                         <span className="card-author font-label-sm text-label-sm text-on-surface">
-                          Agile Pod Lead
+                          TRIONCE Editorial
                         </span>
                         <span className="text-[11px] text-on-surface-variant">
-                          Principal Engineering Staff
+                          Software Engineering
                         </span>
                       </div>
                     </div>
                     <a
                       className="inline-flex items-center text-primary font-label-sm text-label-sm hover:underline"
-                      href="#"
+                      href="/contact"
                     >
                       <span>Read</span>
                       <span className="material-symbols-outlined text-[16px] ml-0.5">
@@ -906,16 +914,14 @@ function Insights() {
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
                 <div>
                   <span className="px-3 py-1 bg-surface-container text-primary font-label-sm text-label-sm uppercase tracking-wider rounded-lg font-semibold">
-                    Institutional Research
+                    Technology Resources
                   </span>
                   <h2 className="font-headline-lg text-headline-lg text-on-surface tracking-tight mt-2">
-                    Quarterly Tech Radar & White Papers
+                    Technology Topics & Resources
                   </h2>
                 </div>
                 <p className="font-body-md text-body-md text-on-surface-variant max-w-lg">
-                  Download comprehensive benchmark analyses and framework
-                  adoption assessments compiled directly from TRIO's enterprise
-                  deployments.
+                  Use these topic summaries as starting points for further research. They are educational overviews, not published benchmark reports or downloadable research papers.
                 </p>
               </div>
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
@@ -925,18 +931,18 @@ function Insights() {
                       <div className="flex items-center gap-2">
                         <span className="w-3 h-3 rounded-full bg-secondary-container"></span>
                         <span className="font-label-lg text-label-lg text-on-surface font-semibold">
-                          TRIO Tech Radar · Q1 2025 Release
+                          Technology Landscape Overview
                         </span>
                       </div>
                       <span className="font-mono text-xs px-2.5 py-1 bg-surface-container-low text-primary rounded">
-                        48-PAGE REPORT
+                        TOPIC OVERVIEW
                       </span>
                     </div>
 
                     <div className="relative bg-surface-container-low rounded-xl p-6 overflow-hidden flex flex-col gap-4">
                       <div className="flex items-center justify-between text-xs font-mono text-on-surface-variant">
                         <span>RADAR QUADRANTS</span>
-                        <span>STATUS: VERIFIED</span>
+                        <span>ILLUSTRATIVE</span>
                       </div>
 
                       <div className="grid grid-cols-4 gap-2 text-center text-xs">
@@ -966,9 +972,7 @@ function Insights() {
                         </div>
                       </div>
                       <p className="font-body-sm text-body-sm text-on-surface-variant pt-2">
-                        Evaluates 40 emerging frameworks, cloud infrastructure
-                        primitives, and language runtimes against strict
-                        resilience, security, and developer velocity metrics.
+                        A starting point for comparing tools and approaches across application architecture, cloud infrastructure, security and developer experience.
                       </p>
                     </div>
                   </div>
@@ -978,17 +982,17 @@ function Insights() {
                         verified_user
                       </span>
                       <span>
-                        Updated quarterly with audited production telemetry
+                        Review current documentation and project requirements before selecting tools
                       </span>
                     </div>
                     <a
                       className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-primary text-on-primary font-label-lg text-label-lg rounded-lg hover:bg-primary-container transition shadow-sm"
-                      href="#"
+                      href="/contact"
                     >
                       <span className="material-symbols-outlined text-lg">
                         file_download
                       </span>
-                      <span>Download 48-Page PDF Report</span>
+                      <span>Discuss a Technology Project</span>
                     </a>
                   </div>
                 </div>
@@ -1004,29 +1008,28 @@ function Insights() {
                       <div className="flex flex-col gap-1">
                         <div className="flex items-center gap-2">
                           <span className="font-label-sm text-label-sm text-primary font-bold">
-                            WHITE PAPER
+                            TOPIC GUIDE
                           </span>
                           <span className="text-xs text-on-surface-variant">
-                            • 34 Pages · 4.2 MB
+                            • Planning overview
                           </span>
                         </div>
                         <h4 className="font-headline-sm text-headline-sm text-on-surface leading-tight">
-                          The Enterprise GenAI Deployment Playbook
+                          Generative AI in Business Applications
                         </h4>
                         <p className="font-body-sm text-body-sm text-on-surface-variant">
-                          SOC 2, ISO 27001 & On-Premises LLMs without data
-                          leakage risks.
+                          Planning considerations for deploying generative AI in business environments.
                         </p>
                       </div>
                     </div>
                     <a
                       className="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 bg-surface-container text-primary font-label-sm text-label-sm rounded-lg hover:bg-primary hover:text-on-primary transition"
-                      href="#"
+                      href="/contact"
                     >
                       <span className="material-symbols-outlined text-[16px]">
                         download
                       </span>
-                      <span>PDF</span>
+                      <span>Ask about resource</span>
                     </a>
                   </div>
 
@@ -1040,14 +1043,14 @@ function Insights() {
                       <div className="flex flex-col gap-1">
                         <div className="flex items-center gap-2">
                           <span className="font-label-sm text-label-sm text-primary font-bold">
-                            WHITE PAPER
+                            TOPIC GUIDE
                           </span>
                           <span className="text-xs text-on-surface-variant">
-                            • 52 Pages · 6.8 MB
+                            • Architecture overview
                           </span>
                         </div>
                         <h4 className="font-headline-sm text-headline-sm text-on-surface leading-tight">
-                          Core Banking Modernization Matrix: Risk vs. Velocity
+                          Modernizing Legacy Applications: Patterns and Trade-offs
                         </h4>
                         <p className="font-body-sm text-body-sm text-on-surface-variant">
                           Strangler Fig pattern architectures for legacy
@@ -1057,12 +1060,12 @@ function Insights() {
                     </div>
                     <a
                       className="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 bg-surface-container text-primary font-label-sm text-label-sm rounded-lg hover:bg-primary hover:text-on-primary transition"
-                      href="#"
+                      href="/contact"
                     >
                       <span className="material-symbols-outlined text-[16px]">
                         download
                       </span>
-                      <span>PDF</span>
+                      <span>Ask about resource</span>
                     </a>
                   </div>
 
@@ -1076,29 +1079,28 @@ function Insights() {
                       <div className="flex flex-col gap-1">
                         <div className="flex items-center gap-2">
                           <span className="font-label-sm text-label-sm text-primary font-bold">
-                            RESEARCH REPORT
+                            TOPIC GUIDE
                           </span>
                           <span className="text-xs text-on-surface-variant">
-                            • 28 Pages · 3.1 MB
+                            • Technology overview
                           </span>
                         </div>
                         <h4 className="font-headline-sm text-headline-sm text-on-surface leading-tight">
-                          2025 State of Composable Microservices
+                          Composable Software Architecture: Core Concepts
                         </h4>
                         <p className="font-body-sm text-body-sm text-on-surface-variant">
-                          Benchmarking gRPC vs GraphQL federation in
-                          multi-tenant SaaS clouds.
+                          A conceptual overview of service communication and API design options.
                         </p>
                       </div>
                     </div>
                     <a
                       className="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 bg-surface-container text-primary font-label-sm text-label-sm rounded-lg hover:bg-primary hover:text-on-primary transition"
-                      href="#"
+                      href="/contact"
                     >
                       <span className="material-symbols-outlined text-[16px]">
                         download
                       </span>
-                      <span>PDF</span>
+                      <span>Ask about resource</span>
                     </a>
                   </div>
                 </div>
@@ -1118,7 +1120,7 @@ function Insights() {
                   </h2>
                 </div>
                 <div className="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
-                  <span>Available on Apple Podcasts, Spotify & YouTube</span>
+                  <span>Explore software, cloud and AI topics</span>
                   <span className="material-symbols-outlined text-lg">
                     podcasts
                   </span>
@@ -1128,28 +1130,31 @@ function Insights() {
                 <div className="bg-surface-container-lowest rounded-xl overflow-hidden shadow-md flex flex-col justify-between group">
                   <div className="relative h-60 w-full overflow-hidden bg-surface-container-high">
                     <img
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      data-alt="Modern podcast studio with executive microphones and sound baffles, high end architectural audio recording room with subtle cobalt accent lights"
+                      alt="Modern podcast studio with executive microphones and sound baffles, high end architectural audio recording room with subtle cobalt accent lights"
                       src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGQUNIQZHdzNkxwnXO5PyFdH49J12v8vZ1QVcnmlyZMXI91djRkI7db4nWA-iqeafAw1RnoSFL8g3dEe2NNlVPlnuqhl4d1RHhsHKslb_nUfxV8zBg5zMRHH4pA0x2-D9uETgnZZfIfnGDyCauczQ7p6_n-C78izrUC4GSgD1vViZj0AGG9AsN7K42H9x53A5F5-q-E0gXx-345Ttk1qZNlAX3LoaQn209v-jTS-A"
                     />
                     <div className="absolute inset-0 bg-linear-to-t from-on-surface/80 via-transparent to-transparent"></div>
                     <div className="absolute top-4 left-4">
                       <span className="px-3 py-1 bg-primary text-on-primary text-xs font-mono font-bold rounded-lg shadow-sm">
-                        EPISODE 24
+                        TOPIC 01
                       </span>
                     </div>
                     <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-on-primary">
                       <span className="text-xs font-mono bg-on-surface/60 px-2 py-0.5 rounded backdrop-blur-sm">
-                        42 MIN RUNTIME
+                        AUDIO TOPIC
                       </span>
-                      <button
-                        aria-label="Play Episode 24"
+                      <a
+                        href="/contact"
+                        aria-label="Ask TRIONCE about this audio topic"
                         className="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center hover:scale-110 transition shadow-lg"
                       >
                         <span className="material-symbols-outlined text-[24px]">
                           play_arrow
                         </span>
-                      </button>
+                      </a>
                     </div>
                   </div>
                   <div className="p-6 flex flex-col gap-3">
@@ -1157,20 +1162,18 @@ function Insights() {
                       High-Scale Backend Systems · Engineering Podcast
                     </div>
                     <h3 className="font-headline-sm text-headline-sm text-on-surface font-bold hover:text-primary transition cursor-pointer">
-                      Scaling to 10M Concurrent Sessions with Go & Redis Cluster
+                      Designing Scalable Backend Applications with Go and Redis
                     </h3>
                     <p className="font-body-sm text-body-sm text-on-surface-variant">
-                      Exploring socket starvation mitigations, connection
-                      multiplexing, and zero-allocation memory pools under
-                      massive flash-traffic conditions.
+                      An introductory look at connection management, caching, concurrency and the design choices behind backend services.
                     </p>
                     <div className="pt-4 mt-2 border-t border-outline-variant/30 flex items-center justify-between">
                       <span className="font-label-sm text-label-sm text-on-surface-variant">
-                        Guests: Staff Systems Engineers
+                        Backend Engineering
                       </span>
                       <a
                         className="inline-flex items-center gap-1 text-primary font-label-sm text-label-sm hover:underline font-semibold"
-                        href="#"
+                        href="/contact"
                       >
                         <span>Watch & Listen</span>
                         <span className="material-symbols-outlined text-[16px]">
@@ -1184,28 +1187,31 @@ function Insights() {
                 <div className="bg-surface-container-lowest rounded-xl overflow-hidden shadow-md flex flex-col justify-between group">
                   <div className="relative h-60 w-full overflow-hidden bg-surface-container-high">
                     <img
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      data-alt="Futuristic data analysis center with large digital displays showing neural network decision paths and multi agent artificial intelligence simulations"
+                      alt="Futuristic data analysis center with large digital displays showing neural network decision paths and multi agent artificial intelligence simulations"
                       src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7jgSi4MpiIhB0to5cqmhctfN8tgnha1PQvKDILgod8V7U7sjKRCxFpizE8t42PSAr_6f5z7YfI2i4JRicLUsHX6eZmh8a3LvCDBVp_FZEWe0pGtPP-leI3fau8f7rkI5hg-XJi0O0WslgOebrj-q5j-sJQeBo7knSRPFvnUxreTrbuDL-FAuI5fUTFCddTdxmkQEros1d23tmUnvla3j9UOl-tkjKBEhNQY71nUk"
                     />
                     <div className="absolute inset-0 bg-linear-to-t from-on-surface/80 via-transparent to-transparent"></div>
                     <div className="absolute top-4 left-4">
                       <span className="px-3 py-1 bg-primary text-on-primary text-xs font-mono font-bold rounded-lg shadow-sm">
-                        EPISODE 23
+                        TOPIC 02
                       </span>
                     </div>
                     <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-on-primary">
                       <span className="text-xs font-mono bg-on-surface/60 px-2 py-0.5 rounded backdrop-blur-sm">
-                        38 MIN RUNTIME
+                        VIDEO TOPIC
                       </span>
-                      <button
-                        aria-label="Play Episode 23"
+                      <a
+                        href="/contact"
+                        aria-label="Ask TRIONCE about this video topic"
                         className="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center hover:scale-110 transition shadow-lg"
                       >
                         <span className="material-symbols-outlined text-[24px]">
                           play_arrow
                         </span>
-                      </button>
+                      </a>
                     </div>
                   </div>
                   <div className="p-6 flex flex-col gap-3">
@@ -1213,21 +1219,18 @@ function Insights() {
                       AI Infrastructure & Fintech · Video Roundtable
                     </div>
                     <h3 className="font-headline-sm text-headline-sm text-on-surface font-bold hover:text-primary transition cursor-pointer">
-                      Beyond Prompt Engineering: Autonomous Multi-Agent Swarms
-                      in FinTech
+                      Beyond Prompt Engineering: Understanding AI Agents and Workflows
                     </h3>
                     <p className="font-body-sm text-body-sm text-on-surface-variant">
-                      How compliance officers, fraud investigators, and
-                      automated traders are collaborating inside synchronous
-                      agentic execution loops.
+                      Explore how AI agents can use tools, coordinate multi-step tasks and fit into carefully designed business workflows.
                     </p>
                     <div className="pt-4 mt-2 border-t border-outline-variant/30 flex items-center justify-between">
                       <span className="font-label-sm text-label-sm text-on-surface-variant">
-                        Guests: Lead AI Researchers
+                        AI & Application Development
                       </span>
                       <a
                         className="inline-flex items-center gap-1 text-primary font-label-sm text-label-sm hover:underline font-semibold"
-                        href="#"
+                        href="/contact"
                       >
                         <span>Watch & Listen</span>
                         <span className="material-symbols-outlined text-[16px]">
@@ -1256,14 +1259,10 @@ function Insights() {
                     </span>
                   </div>
                   <h2 className="font-headline-lg text-headline-lg font-bold text-on-primary leading-tight">
-                    Join 120,000+ Technology Leaders Receiving Bi-Weekly
-                    Architectural Blueprints
+                    Get Practical Technology Insights from TRIONCE
                   </h2>
                   <p className="font-body-md text-body-md text-on-primary-container leading-relaxed">
-                    Curated code patterns, cloud economics teardowns, and
-                    executive systems thinking. Strictly no marketing fluff,
-                    zero sponsored listicles, and an uncompromising technical
-                    bar.
+                    Follow practical perspectives on web development, software architecture, cloud platforms, automation and AI for business applications.
                   </p>
                 </div>
 
@@ -1273,7 +1272,6 @@ function Insights() {
                   onSubmit={(event) => {
                     event.preventDefault();
                     setNewsletterSubmitted(true);
-                    event.currentTarget.reset();
                   }}
                 >
                   <div className="relative flex-1">
@@ -1319,8 +1317,7 @@ function Insights() {
                     check_circle
                   </span>
                   <span>
-                    Thank you. You have been added to the bi-weekly Principal
-                    Architect Dispatch distribution list.
+                    This newsletter form is a design preview and is not connected to an email subscription service yet.
                   </span>
                 </div>
                 <div className="flex flex-wrap items-center justify-between text-xs text-on-primary-container gap-3 pt-2">
@@ -1329,12 +1326,11 @@ function Insights() {
                       lock
                     </span>
                     <span>
-                      Enterprise-grade privacy. Zero spam guarantee. Unsubscribe
-                      at any instant.
+                      Newsletter sign-up will be enabled when an email subscription service is connected.
                     </span>
                   </div>
                   <span className="font-mono">
-                    DISPATCH.VOL_2025 // ENCRYPTED
+                    TRIONCE // TECHNOLOGY INSIGHTS
                   </span>
                 </div>
               </div>

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import emailjs from "@emailjs/browser";
 
 // EmailJS credentials are read from the project's .env file.
@@ -13,6 +13,42 @@ console.log("EmailJS Config:", {
 });
 
 function Contact() {
+  useEffect(() => {
+    const title = "Contact TRIONCE | Discuss Your Digital Project";
+    const description =
+      "Contact TRIONCE to discuss website development, custom software, AI automation, cloud solutions and digital project requirements.";
+
+    document.title = title;
+
+    const setMeta = (key, content, attribute = "name") => {
+      let element = document.querySelector(`meta[${attribute}="${key}"]`);
+      if (!element) {
+        element = document.createElement("meta");
+        element.setAttribute(attribute, key);
+        document.head.appendChild(element);
+      }
+      element.setAttribute("content", content);
+    };
+
+    setMeta("description", description);
+    setMeta("og:title", title, "property");
+    setMeta("og:description", description, "property");
+    setMeta("og:type", "website", "property");
+    setMeta("og:url", "https://trionce.in/contact", "property");
+    setMeta("og:site_name", "TRIONCE", "property");
+    setMeta("twitter:card", "summary");
+    setMeta("twitter:title", title);
+    setMeta("twitter:description", description);
+
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.rel = "canonical";
+      document.head.appendChild(canonical);
+    }
+    canonical.href = "https://trionce.in/contact";
+  }, []);
+
   const [activeTab, setActiveTab] = useState("discovery");
   const [openFaq, setOpenFaq] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -21,16 +57,16 @@ function Contact() {
   const formCopy =
     activeTab === "discovery"
       ? {
-          title: "Request an Architecture Discovery Session",
+          title: "Discuss Your Project",
           description:
-            "Connect directly with a Senior Solutions Architect to review architecture, timeline constraints, and delivery model options.",
-          button: "Schedule Architecture Call",
+            "Share your project goals and requirements so we can understand the scope and discuss suitable next steps.",
+          button: "Send Project Enquiry",
         }
       : {
-          title: "Submit Formal RFP / Scope Specification",
+          title: "Share Project Requirements",
           description:
-            "Provide your enterprise RFP document, requirements specification, or PRD for a detailed proposal and technical response.",
-          button: "Submit RFP for Architecture Review",
+            "Share your requirements, scope notes or RFP details for an initial review and discussion.",
+          button: "Send Project Details",
         };
 
   const handleSubmit = async (event) => {
@@ -100,14 +136,14 @@ function Contact() {
   };
 
   return (
-    <div className="flex flex-col pt-7 w-full">
+    <main className="flex flex-col pt-7 w-full">
       <div className="relative w-full overflow-hidden bg-surface-container-lowest">
         <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-250 h-112.5 bg-linear-to-b from-primary-fixed/30 via-secondary-fixed/15 to-transparent rounded-full blur-3xl pointer-events-none -z-10"></div>
         <section className="max-w-7xl mx-auto px-6 lg:px-12 pt-16 pb-14 w-full">
           <div className="flex flex-col items-center text-center max-w-4xl mx-auto">
             <div className="inline-flex items-center gap-space-xs px-3.5 py-1.5 rounded-full bg-surface-container-low text-primary text-label-sm font-label-sm shadow-sm mb-6">
               <span className="inline-block w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
-              <span>ENTERPRISE CONSULTATION & RFP SUBMISSION</span>
+              <span>LET’S DISCUSS YOUR PROJECT</span>
             </div>
             <h1 className="font-display-lg text-display-lg text-on-surface tracking-tight leading-[1.1] mb-6">
               Let’s Architect Your{" "}
@@ -116,10 +152,7 @@ function Contact() {
               </span>
             </h1>
             <p className="font-body-lg text-body-lg text-on-surface-variant max-w-3xl mb-10 leading-relaxed">
-              Whether you are scoping an enterprise modernization program,
-              deploying a dedicated engineering pod, or issuing a formal
-              competitive RFP, our Principal Solution Architects are prepared to
-              evaluate technical requirements under mutual NDA.
+              Tell us what you want to build, improve or automate. Share your goals and requirements, and the TRIONCE team can review your enquiry and discuss possible next steps.
             </p>
             <div className="w-full grid grid-cols-2 md:grid-cols-4 gap-3">
               <div className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-surface-container-low shadow-sm">
@@ -127,7 +160,7 @@ function Contact() {
                   bolt
                 </span>
                 <span className="font-label-lg text-label-lg text-on-surface">
-                  &lt; 4-Hr First SLA
+                  Project Enquiry
                 </span>
               </div>
               <div className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-surface-container-low shadow-sm">
@@ -135,7 +168,7 @@ function Contact() {
                   verified_user
                 </span>
                 <span className="font-label-lg text-label-lg text-on-surface">
-                  Mutual NDA Ready
+                  Clear Communication
                 </span>
               </div>
               <div className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-surface-container-low shadow-sm">
@@ -143,7 +176,7 @@ function Contact() {
                   groups
                 </span>
                 <span className="font-label-lg text-label-lg text-on-surface">
-                  Principal Architects
+                  Project Discussion
                 </span>
               </div>
               <div className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-surface-container-low shadow-sm">
@@ -151,7 +184,7 @@ function Contact() {
                   public
                 </span>
                 <span className="font-label-lg text-label-lg text-on-surface">
-                  NA, EMEA & APAC
+                  India & Worldwide
                 </span>
               </div>
             </div>
@@ -197,7 +230,7 @@ function Contact() {
               </div>
               <form
                 className="space-y-6"
-                id="trio-rfp-form"
+                id="trionce-contact-form"
                 onSubmit={handleSubmit}
               >
                 <input
@@ -236,7 +269,7 @@ function Contact() {
                       className="w-full h-11 px-4 rounded bg-surface-container-low font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/25 transition-all"
                       id="full-name"
                       name="name"
-                      placeholder="e.g. Katherine Vance"
+                      placeholder="Your name"
                       required={true}
                       type="text"
                     />
@@ -246,7 +279,7 @@ function Contact() {
                       className="block font-label-sm text-label-sm text-on-surface mb-1.5"
                       htmlFor="work-email"
                     >
-                      Corporate Email{" "}
+                      Email Address{" "}
                       <span className="text-tertiary-container">*</span>
                     </label>
                     <input
@@ -272,7 +305,7 @@ function Contact() {
                       className="w-full h-11 px-4 rounded bg-surface-container-low font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary/25 transition-all"
                       id="company-name"
                       name="organization"
-                      placeholder="e.g. Horizon FinTech Corp"
+                      placeholder="Your company or organization"
                       required={true}
                       type="text"
                     />
@@ -494,13 +527,10 @@ function Contact() {
                     </span>
                     <div>
                       <p className="font-label-lg text-label-lg text-on-surface">
-                        RFP / PRD document
+                        Project documents
                       </p>
                       <p className="font-body-sm text-body-sm text-on-surface-variant mt-1">
-                        File attachments are temporarily unavailable on the
-                        current EmailJS plan. Please add a shareable document
-                        link in the Project Scope field, or send the document
-                        after our team replies.
+                        This form does not upload attachments. If you have a project brief or RFP, mention that in the message and the team can discuss a suitable way to share it.
                       </p>
                     </div>
                   </div>
@@ -556,14 +586,14 @@ function Contact() {
                       <span className="material-symbols-outlined text-[15px] text-secondary">
                         shield
                       </span>{" "}
-                      Guaranteed zero spam
+                      Your details are used to respond to your enquiry
                     </span>
                     <span className="text-outline-variant">•</span>
                     <span className="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
                       <span className="material-symbols-outlined text-[15px] text-primary">
                         schedule
                       </span>{" "}
-                      SLA under 4 business hours
+                      We’ll review your project details
                     </span>
                   </div>
                 </div>
@@ -606,7 +636,7 @@ function Contact() {
                       </span>
                       <div className="min-w-0">
                         <p className="font-label-sm text-label-sm text-on-surface-variant">
-                          Enterprise RFP Desk
+                          Email Enquiries
                         </p>
                         <p className="font-label-lg text-label-lg text-on-surface truncate group-hover:text-primary transition-colors">
                           trionce.in@gmail.com
@@ -627,7 +657,7 @@ function Contact() {
                       </span>
                       <div className="min-w-0">
                         <p className="font-label-sm text-label-sm text-on-surface-variant">
-                          Strategic Partnerships
+                          Project Discussions
                         </p>
                         <p className="font-label-lg text-label-lg text-on-surface truncate group-hover:text-primary transition-colors">
                           trionce.in@gmail.com
@@ -645,10 +675,10 @@ function Contact() {
                       </span>
                       <div>
                         <p className="font-label-sm text-label-sm text-on-surface-variant">
-                          Executive Architect Line (US / Global)
+                          Phone
                         </p>
                         <p className="font-label-lg text-label-lg text-on-surface">
-                          +91 73043 91115-TRIONCE
+                          +91 73043 91115
                         </p>
                       </div>
                     </div>
@@ -687,8 +717,7 @@ function Contact() {
                     </div>
 
                     <p className="font-body-sm text-body-sm text-on-surface-variant">
-                      Our home market — helping startups, small businesses and
-                      growing companies build better digital experiences.
+                      TRIONCE works with businesses in India on websites, software and digital solutions.
                     </p>
                   </div>
 
@@ -702,8 +731,7 @@ function Contact() {
                     </div>
 
                     <p className="font-body-sm text-body-sm text-on-surface-variant">
-                      Working with businesses worldwide through flexible remote
-                      collaboration and digital delivery.
+                      Project discussions can also cover remote collaboration with businesses in international markets.
                     </p>
                   </div>
 
@@ -717,8 +745,7 @@ function Contact() {
                     </div>
 
                     <p className="font-body-sm text-body-sm text-on-surface-variant">
-                      Flexible communication, transparent project updates and
-                      collaboration across different time zones.
+                      Communication methods, project updates and meeting times can be agreed based on the project.
                     </p>
                   </div>
                 </div>
@@ -732,12 +759,10 @@ function Contact() {
                 </div>
                 <div>
                   <h4 className="font-label-lg text-label-lg text-on-surface font-semibold">
-                    Institutional Grade Data Protection
+                    Your Enquiry
                   </h4>
                   <p className="font-body-sm text-body-sm text-on-surface-variant mt-1">
-                    Every RFP brief, schema design, and technical document is
-                    ingested into air-gapped secure storage governed under ISO
-                    27001, SOC 2 Type II, and GDPR compliance policies.
+                    Please avoid submitting passwords, payment details or other sensitive information through this form. If a project requires confidential information, discuss a suitable sharing process with the team first.
                   </p>
                 </div>
               </div>
@@ -749,14 +774,13 @@ function Contact() {
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <div className="max-w-3xl mb-14">
             <span className="text-primary font-label-sm text-label-sm uppercase tracking-wider block mb-2 font-semibold">
-              Transparent Onboarding Protocol
+              What Happens Next
             </span>
             <h2 className="font-headline-lg text-headline-lg text-on-surface tracking-tight">
               What happens after you submit?
             </h2>
             <p className="font-body-lg text-body-lg text-on-surface-variant mt-3">
-              No generic sales gatekeeping. Here is our engineered 4-step intake
-              timeline from inquiry submission to your first working sprint.
+              A simple overview of how a project enquiry can move from an initial conversation to a defined scope and delivery plan.
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative">
@@ -766,16 +790,14 @@ function Contact() {
                   01
                 </span>
                 <span className="px-2.5 py-1 rounded bg-surface-container-lowest text-primary text-[11px] font-label-sm font-semibold shadow-xs">
-                  Hours 0 – 4
+                  Enquiry received
                 </span>
               </div>
               <h3 className="font-headline-sm text-headline-sm text-on-surface mb-2">
-                Architectural Scoping Review
+                Review Your Enquiry
               </h3>
               <p className="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
-                Our Principal Solutions Architects dissect your functional
-                requirements, legacy integrations, and verify standard or
-                bespoke NDA requirements.
+                We review the information you share, identify the main goals and note any questions that need clarification.
               </p>
             </div>
             <div className="p-6 rounded-xl bg-surface-container-low shadow-sm hover:shadow-md transition-shadow relative">
@@ -784,16 +806,14 @@ function Contact() {
                   02
                 </span>
                 <span className="px-2.5 py-1 rounded bg-surface-container-lowest text-primary text-[11px] font-label-sm font-semibold shadow-xs">
-                  Days 1 – 2
+                  Next step
                 </span>
               </div>
               <h3 className="font-headline-sm text-headline-sm text-on-surface mb-2">
-                45-Min Discovery Session
+                Initial Discussion
               </h3>
               <p className="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
-                A collaborative technical working session with lead architects
-                to align on infrastructure scale, team topologies, and delivery
-                cadence.
+                If the project is a potential fit, we can discuss requirements, priorities, constraints and possible approaches.
               </p>
             </div>
             <div className="p-6 rounded-xl bg-surface-container-low shadow-sm hover:shadow-md transition-shadow relative">
@@ -802,16 +822,14 @@ function Contact() {
                   03
                 </span>
                 <span className="px-2.5 py-1 rounded bg-surface-container-lowest text-primary text-[11px] font-label-sm font-semibold shadow-xs">
-                  Days 3 – 5
+                  Scope planning
                 </span>
               </div>
               <h3 className="font-headline-sm text-headline-sm text-on-surface mb-2">
-                Blueprint & Fixed Proposal
+                Scope & Proposal
               </h3>
               <p className="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
-                You receive a comprehensive proposal: system blueprint,
-                milestones, squad roles, transparent rate cards, and delivery
-                guarantees.
+                Depending on the project, the next step may be a written scope, estimated timeline and proposal for your review.
               </p>
             </div>
             <div className="p-6 rounded-xl bg-surface-container-low shadow-sm hover:shadow-md transition-shadow relative">
@@ -820,111 +838,15 @@ function Contact() {
                   04
                 </span>
                 <span className="px-2.5 py-1 rounded bg-surface-container-lowest text-primary text-[11px] font-label-sm font-semibold shadow-xs">
-                  Week 2 Kickoff
+                  After agreement
                 </span>
               </div>
               <h3 className="font-headline-sm text-headline-sm text-on-surface mb-2">
-                Sprint 0 Initialization
+                Project Kickoff
               </h3>
               <p className="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
-                Contracts signed, direct shared Slack channels launched, Git
-                repositories established, CI/CD pipeline set up, and delivery
-                begins immediately.
+                Once the scope, terms and working arrangements are agreed, the project can move into planning and development.
               </p>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section className="w-full bg-surface-container-high py-16">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-8">
-              <div className="flex items-center gap-2 mb-3">
-                <span
-                  className="material-symbols-outlined text-secondary-container"
-                  style={{ fontVariationSettings: "'FILL' 1" }}
-                >
-                  star
-                </span>
-                <span
-                  className="material-symbols-outlined text-secondary-container"
-                  style={{ fontVariationSettings: "'FILL' 1" }}
-                >
-                  star
-                </span>
-                <span
-                  className="material-symbols-outlined text-secondary-container"
-                  style={{ fontVariationSettings: "'FILL' 1" }}
-                >
-                  star
-                </span>
-                <span
-                  className="material-symbols-outlined text-secondary-container"
-                  style={{ fontVariationSettings: "'FILL' 1" }}
-                >
-                  star
-                </span>
-                <span
-                  className="material-symbols-outlined text-secondary-container"
-                  style={{ fontVariationSettings: "'FILL' 1" }}
-                >
-                  star
-                </span>
-                <span className="font-label-sm text-label-sm text-on-surface-variant ml-2">
-                  Enterprise Client Testimonial · FinTech Enterprise
-                </span>
-              </div>
-              <blockquote className="font-headline-sm text-headline-sm text-on-surface italic leading-snug">
-                "TRIO responded to our detailed 80-page core banking
-                modernization RFP within 72 hours with a comprehensive
-                cloud-native architecture blueprint. Their speed, direct
-                engineering maturity, and transparency eliminated months of
-                procurement friction."
-              </blockquote>
-              <div className="mt-4 flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center font-bold text-primary font-label-lg">
-                  DV
-                </div>
-                <div>
-                  <p className="font-label-lg text-label-lg text-on-surface font-semibold">
-                    David Vance
-                  </p>
-                  <p className="font-body-sm text-body-sm text-on-surface-variant">
-                    VP of Technology Infrastructure, Apex Capital Group
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div className="lg:col-span-4 bg-surface-container-lowest p-6 rounded-xl shadow-sm">
-              <h4 className="font-label-lg text-label-lg text-on-surface font-bold mb-4 uppercase tracking-wider ">
-                Procurement Assurance
-              </h4>
-              <ul className="space-y-3 font-body-sm text-body-sm text-on-surface-variant">
-                <li className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-primary text-body-lg">
-                    verified
-                  </span>
-                  <span>100% IP & Codebase Ownership</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-primary text-body-lg">
-                    verified
-                  </span>
-                  <span>SOC 2 Type II & ISO 27001 Compliant</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-primary text-body-lg">
-                    verified
-                  </span>
-                  <span>Flexible Net 30 / Escrow Options</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-primary text-body-lg">
-                    verified
-                  </span>
-                  <span>Zero Vendor Lock-in Infrastructure</span>
-                </li>
-              </ul>
             </div>
           </div>
         </div>
@@ -933,14 +855,13 @@ function Contact() {
         <div className="max-w-4xl mx-auto px-6 lg:px-12">
           <div className="text-center mb-12">
             <span className="text-primary font-label-sm text-label-sm uppercase tracking-wider block mb-2 font-semibold">
-              Procurement & Scoping Clarity
+              Project Enquiry FAQs
             </span>
             <h2 className="font-headline-lg text-headline-lg text-on-surface tracking-tight">
               Frequently Asked Questions
             </h2>
             <p className="font-body-md text-body-md text-on-surface-variant mt-2">
-              Everything your legal, procurement, and technical committees need
-              to know before initiating collaboration.
+              A few helpful answers about project discussions, requirements and working arrangements.
             </p>
           </div>
           <div className="space-y-4" id="faq-container">
@@ -962,11 +883,7 @@ function Contact() {
               <div
                 className={`faq-content mt-3 pt-3 border-t border-surface-container-low font-body-md text-body-md text-on-surface-variant ${openFaq === 0 ? "block" : "hidden"}`}
               >
-                For standard digital transformations and custom applications, we
-                deliver an initial architectural response and scope evaluation
-                within 48 to 72 hours. For comprehensive enterprise multi-vendor
-                tenders, our solutions team operates under strict compliance
-                with your stated deadline calendar.
+                Response and proposal timelines depend on the project details and current workload. Share your target date in the enquiry form so the team can review it.
               </div>
             </div>
             <div
@@ -987,10 +904,7 @@ function Contact() {
               <div
                 className={`faq-content mt-3 pt-3 border-t border-surface-container-low font-body-md text-body-md text-on-surface-variant ${openFaq === 1 ? "block" : "hidden"}`}
               >
-                Yes, absolutely. While we maintain a pre-signed standard mutual
-                NDA for rapid commencement, our legal and executive team
-                routinely reviews and executes enterprise client-provided NDAs,
-                security questionnaires, and vendor compliance frameworks.
+                You can mention your NDA requirements in the form. Any agreement would need to be reviewed and mutually accepted before confidential information is shared.
               </div>
             </div>
             <div
@@ -1011,11 +925,7 @@ function Contact() {
               <div
                 className={`faq-content mt-3 pt-3 border-t border-surface-container-low font-body-md text-body-md text-on-surface-variant ${openFaq === 2 ? "block" : "hidden"}`}
               >
-                We adapt to your governance requirements. We offer three primary
-                models: Milestone-based Fixed Price (ideal for defined PRDs and
-                re-platforming), Dedicated Agile Engineering Pods
-                (cross-functional squads scaled to your velocity), and Time &
-                Materials Staff Augmentation under senior tech leadership.
+                Engagement options can be discussed after understanding the scope. Depending on the work, this may include a defined project scope or ongoing development support.
               </div>
             </div>
             <div
@@ -1036,11 +946,7 @@ function Contact() {
               <div
                 className={`faq-content mt-3 pt-3 border-t border-surface-container-low font-body-md text-body-md text-on-surface-variant ${openFaq === 3 ? "block" : "hidden"}`}
               >
-                We operate across synchronized regional hubs in North America
-                (New York), Europe (London), and Asia-Pacific (Bangalore). Our
-                squads maintain minimum 4-5 hours of synchronous overlap with
-                your core team hours, accompanied by transparent async reporting
-                via Slack and Jira.
+                TRIONCE is based in India and can discuss remote collaboration with businesses in other locations. Working hours and communication arrangements can be agreed during project discussions.
               </div>
             </div>
             <div
@@ -1060,17 +966,13 @@ function Contact() {
               <div
                 className={`faq-content mt-3 pt-3 border-t border-surface-container-low font-body-md text-body-md text-on-surface-variant ${openFaq === 4 ? "block" : "hidden"}`}
               >
-                100% full intellectual property and code ownership belongs to
-                you from Day One. Every commit is pushed directly to your
-                organization’s private repositories (GitHub, GitLab, or
-                Bitbucket), and all cloud infrastructure keys are deployed
-                directly into your own AWS, Azure, or GCP tenancy.
+                Ownership, repository access, deliverables and infrastructure arrangements should be defined in the project agreement before work begins.
               </div>
             </div>
           </div>
         </div>
       </section>
-    </div>
+    </main>
   );
 }
 

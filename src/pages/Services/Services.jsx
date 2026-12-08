@@ -61,7 +61,7 @@ function Services() {
                   </div>
                   <h1 className="font-display-lg text-display-lg-mobile lg:text-display-lg text-on-surface mb-6 tracking-tight">
                     Digital Services for{" "}
-                    <span className="text-blue-600 font-semibold">
+                    <span className="text-blue-500 font-semibold">
                       Growing Businesses
                     </span>{" "}
                     in India and Beyond.

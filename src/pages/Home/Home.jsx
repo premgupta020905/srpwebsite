@@ -45,7 +45,7 @@ function Home() {
         <div className="flex flex-col w-full">
 
           {/* HERO SECTION */}
-          <section className="w-full bg-surface relative overflow-hidden py-space-xl lg:py-24">
+          <section className="w-full bg-surface relative overflow-hidden pt-19 pb-space-xl lg:py-24">
             <div className="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-center">
 
               <div className="lg:col-span-6 flex flex-col items-start gap-space-lg">
@@ -56,7 +56,7 @@ function Home() {
 
                 <h1 className="font-display-lg text-display-lg text-on-surface">
                   One Partner. Every{" "}
-                  <span className="bg-linear-to-r from-primary via-primary-container to-secondary-container bg-clip-text text-transparent">
+                  <span className="text-blue-500 font-semibold">
                     Digital Solution
                   </span>.
                 </h1>
