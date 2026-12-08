@@ -14,6 +14,30 @@
 
     <link rel="canonical" href="https://trionce.in/" />
 
+    <!-- Structured data: Organization and WebSite -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://trionce.in/#organization",
+            "name": "TRIONCE",
+            "url": "https://trionce.in/"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://trionce.in/#website",
+            "url": "https://trionce.in/",
+            "name": "TRIONCE",
+            "publisher": {
+              "@id": "https://trionce.in/#organization"
+            }
+          }
+        ]
+      }
+    </script>
+
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="TRIONCE" />
     <meta
