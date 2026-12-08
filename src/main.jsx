@@ -19,6 +19,7 @@ import {
   Insights,
   Contact,
 } from "./pages";
+import NotFound from "./pages/NotFound";
 
 const router = createBrowserRouter(
   createRoutesFromElements(
@@ -30,6 +31,7 @@ const router = createBrowserRouter(
       <Route path="our-work" element={<OurWork />} />
       <Route path="insights" element={<Insights />} />
       <Route path="contact" element={<Contact />} />
+      <Route path="*" element={<NotFound />} />
     </Route>
   )
 );
