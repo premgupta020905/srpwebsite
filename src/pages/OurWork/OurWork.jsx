@@ -1,6 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
+import fashionImage from "../../assets/project/fashion-store-showcase.png";
+import gameImage from "../../assets/project/jantar-mantar-run-showcase.png";
+import gymImage from "../../assets/project/gym-showcase.png";
+
 function OurWork() {
   const [activeCategory, setActiveCategory] = useState("all");
 
@@ -8,7 +12,7 @@ function OurWork() {
     document.title = "Our Work & Digital Project Capabilities | TRIONCE";
 
     const description =
-      "Explore TRIONCE's illustrative digital project concepts across web and cloud platforms, fintech, e-commerce, healthcare, AI automation, industrial IoT and PropTech.";
+      "Explore TRIONCE project work and illustrative digital concepts across e-commerce, web and cloud platforms, fintech, healthcare, AI automation, industrial IoT and PropTech.";
 
     const setMeta = (name, value, attribute = "name") => {
       let element = document.querySelector(`meta[${attribute}="${name}"]`);
@@ -37,7 +41,7 @@ function OurWork() {
   }, []);
 
   const categories = [
-    { id: "all", label: "All Project Concepts" },
+    { id: "all", label: "All Projects" },
     { id: "cloud", label: "Web & Cloud Platforms" },
     { id: "fintech", label: "FinTech & Banking" },
     { id: "retail", label: "E-Commerce & Retail" },
@@ -45,6 +49,8 @@ function OurWork() {
     { id: "ai", label: "AI & Automation" },
     { id: "industrial", label: "Industrial IoT" },
     { id: "proptech", label: "PropTech" },
+    { id: "games", label: "Games & Interactive" },
+    { id: "fitness", label: "Fitness & Gym" },
   ];
 
   const projects = [
@@ -54,6 +60,7 @@ function OurWork() {
       number: "01",
       label: "FinTech & Cloud",
       title: "Digital Banking & Payment Platform",
+      demoUrl: "", // Add the deployed website URL here
       image:
         "https://lh3.googleusercontent.com/aida-public/AB6AXuCDkn5ZWjX8KA0_MgVT_2lf4OSKDEwwQuAuEooxoKASQMB8uPBCYX2pU4Z30O2rcH3ISAsA0YbUkAsTIn6kbm2TiaEYBlGjSrxt-3-Rqr2OhBSlWR6hLqzrt0GgpqK0_FaLiUqkjkB3oIJlPBe_johdFUqCWqPuAZEnQr5p_fGBaSf3hAeAu_JjugsOdsmnG05zDdFcwR_t2Z0zcZ2wMWdTGayQ3QQDo7IzCxUEnnM",
       alt: "Concept image representing a modern digital banking and fintech platform",
@@ -67,29 +74,12 @@ function OurWork() {
       stack: ["Node.js", "React", "Kafka", "Cloud infrastructure"],
     },
     {
-      id: "commerce-platform",
-      category: ["retail", "cloud"],
-      number: "02",
-      label: "Retail & E-Commerce",
-      title: "Omnichannel E-Commerce Experience",
-      image:
-        "https://lh3.googleusercontent.com/aida-public/AB6AXuBpj5FTwcQEmck4aHYoKbpiQmKHuj0RBDLN4aSj3XMXaXKEGHjGlCutc5DevgHkEDCCDtL_wvFxryoZhCcrB1xV1o08rAMOtYPFcMME8BFUvUqaw2RBsbO1bRj-ts24tg-fDM5HGfG5NsBloX34UL5RZrhpZhrn_DQzMQbY8k1D_4CECWZQUECu6JT-EkXRG4BNviF4Usg0jKsaYSIfcyH_qUen9e1bjmdQGY9cbsA",
-      alt: "Concept image representing an online retail and e-commerce platform",
-      intro:
-        "A sample direction for retailers that want a consistent shopping journey across devices and sales channels.",
-      challenge:
-        "Disconnected product, inventory and order workflows can create friction for customers and operations teams.",
-      solution:
-        "A responsive storefront concept connected to product catalogues, inventory services and order management APIs.",
-      capabilities: ["Responsive storefront", "Product catalogue", "Inventory integration", "Checkout experience"],
-      stack: ["React", "Next.js", "Shopify", "REST APIs"],
-    },
-    {
       id: "health-platform",
       category: ["health"],
-      number: "03",
+      number: "02",
       label: "Healthcare & Life Sciences",
       title: "Telehealth & Patient Engagement Portal",
+      demoUrl: "", // Add the deployed website URL here
       image:
         "https://lh3.googleusercontent.com/aida-public/AB6AXuB5y7fRfsXGbgt_jeT-QH17GWdrbrZNSdbq9fimBIn_9rUNZNRyWoXggYwXekbCwzzrzPLXfxBMwmETdLCyZbpS-LdMM5ieIbu87WjfpRytq0gAbr-5ZHxlRRaEuPee2z9UuTN9S1Vb3znjeTGqq_pJ9MRQRFSHR6BpUHo-PqRcfa85Zb3XbU8cBacVQsGzI5cahtwKUSFlk_1fiLjlAJ1jtcLLqnEEjrhvjsk2ias",
       alt: "Concept image representing a digital healthcare and telehealth portal",
@@ -105,9 +95,10 @@ function OurWork() {
     {
       id: "industrial-iot",
       category: ["industrial", "ai"],
-      number: "04",
+      number: "03",
       label: "Industrial IoT & AI",
       title: "Industrial Monitoring & Quality Insights",
+      demoUrl: "", // Add the deployed website URL here
       image:
         "https://lh3.googleusercontent.com/aida-public/AB6AXuATX_0e5kEtHedgpkyaFUlB33eN4RMBojpYh-mE44pXrzuOuDsl95PMCqYNGZQKp5XBOG1mAOOA0Qg65HRMQveeCu5dinKD0q0xbb0soKS7jFLU6v008ZJtsuVlP3X2CVz-b4gf-NqvQE8YDacGTJqOP8A1iIQwn6zsIbEmrjkNW400aWtZCGeI4HeY6g8zWKueLZSoQt8Qk7x7IF3D7w80JpzI-FY5WLQX7ivJsjg",
       alt: "Concept image representing industrial IoT monitoring and manufacturing automation",
@@ -123,9 +114,10 @@ function OurWork() {
     {
       id: "ai-assistant",
       category: ["ai"],
-      number: "05",
+      number: "04",
       label: "AI & Automation",
       title: "AI Knowledge Assistant & Workflow Automation",
+      demoUrl: "", // Add the deployed website URL here
       image:
         "https://lh3.googleusercontent.com/aida-public/AB6AXuDmPv5jQ_k2Ht1L7aeyQu3sou7UCqkfKamXEmpnMBWahit6EwUInXj6y0l2gY6h-4uFHchChswyuZZzPrgZFYewFJ0HKuyblPzYUV4uTniYGh-6UlP29RsDVXKfXK6vQc7Fwnri3-JAJneY84d6-jqon0VQrRgliobKF828-ggxKZtYiav7lP6OxvBoM3akEwLrk_bvlWEUfuhsGMu6QpN-vzj6gy1Oauic9OkILS8",
       alt: "Concept image representing an AI-powered business knowledge assistant",
@@ -141,9 +133,10 @@ function OurWork() {
     {
       id: "proptech-platform",
       category: ["proptech", "cloud"],
-      number: "06",
+      number: "05",
       label: "PropTech & Real Estate",
       title: "Property Discovery & Management Platform",
+      demoUrl: "", // Add the deployed website URL here
       image:
         "https://lh3.googleusercontent.com/aida-public/AB6AXuAtjzdaNXjDFoK_I-30iA-IqvB1bYHcq-Br-8plApfNp87m3UzzCC4lP0TB1j7A1mfZcEHbiiggsGyqYIWBFrGDVE-9R3v8YeijmxEXqiB5Ha-Zo7c-08Zj5mICAOCXqCITvqgCY0RYAEQDRehfCPmDyazTRa8i7W3d3WxMA-Ifgv7keDtvR1p0192siNRbFYBhAMsSPsqNs5GaKpx1bkisNolGyj5aDJTX1G3nR30",
       alt: "Concept image representing a property technology and real estate platform",
@@ -155,6 +148,60 @@ function OurWork() {
         "A central platform concept for property listings, enquiry management, customer accounts and service requests.",
       capabilities: ["Property listings", "Enquiry management", "Customer dashboards", "Third-party integrations"],
       stack: ["React", "Node.js", "PostgreSQL", "Maps APIs"],
+    },
+    {
+      id: "fashion-ecommerce-store",
+      category: ["retail", "cloud"],
+      number: "06",
+      label: "E-Commerce & Retail",
+      title: "Fashion E-Commerce Store",
+      demoUrl: "https://kaleidoscopic-dodol-e631d7.netlify.app/",
+      image: fashionImage,
+      alt: "TRIONCE fashion e-commerce storefront homepage preview",
+      intro:
+        "A live fashion e-commerce storefront built with the MERN stack and deployed on Netlify.",
+      challenge:
+        "Create an online shopping experience where visitors can explore a store and browse its products.",
+      solution:
+        "A full-stack JavaScript e-commerce project built with MongoDB, Express.js, React and Node.js.",
+      capabilities: ["Online storefront", "Product browsing", "Shopping experience", "Responsive web interface"],
+      stack: ["MongoDB", "Express.js", "React", "Node.js"],
+    },
+    {
+      id: "jantar-mantar-run",
+      category: ["games", "cloud"],
+      number: "07",
+      label: "Games & Interactive",
+      title: "The Jantar Mantar Run",
+      demoUrl: "https://stellular-croissant-b1d341.netlify.app/",
+      image: gameImage,
+      alt: "The Jantar Mantar Run interactive browser game",
+      intro:
+        "An interactive browser runner game where players choose a protester and navigate obstacles through a fast-paced run.",
+      challenge:
+        "Create an engaging game experience that is easy to start and playable with keyboard controls or mobile gestures.",
+      solution:
+        "A browser-based runner experience with character selection, lane changes, jumping, sliding and restart controls.",
+      capabilities: ["Character selection", "Lane switching", "Jump and slide controls", "Obstacle avoidance"],
+      stack: ["Interactive Web Game", "Browser Gameplay", "Keyboard Controls", "Mobile Gestures"],
+    },
+    {
+      id: "apex-forge-gym",
+      category: ["fitness", "cloud"],
+      number: "08",
+      label: "Fitness & Gym",
+      title: "Apex Forge – Fitness & Athletic Club",
+      demoUrl: "https://magical-choux-73bb13.netlify.app/",
+      image: gymImage,
+      alt: "Gym training floor with dumbbell racks and fitness equipment",
+      intro:
+        "A fitness club website showcasing training programs, facilities, coaches, membership options and a free-session enquiry experience.",
+      challenge:
+        "Present gym programs, membership information and club facilities in one clear, engaging website experience.",
+      solution:
+        "A responsive athletic-club website with program sections, gallery, class information, membership plans, BMI calculator and free-session form.",
+      capabilities: ["Training programs and classes", "Trainer and facility showcase", "Membership plans", "BMI calculator and free-trial form"],
+      stack: ["Responsive Web Design", "Interactive UI", "BMI Calculator", "Netlify Hosting"],
     },
   ];
 
@@ -175,22 +222,22 @@ function OurWork() {
             <div className="relative max-w-7xl mx-auto px-6 lg:px-12 flex flex-col items-center text-center">
               <div className="inline-flex items-center gap-space-xs px-3.5 py-1.5 rounded-full bg-surface-container text-primary font-label-sm text-label-sm shadow-sm mb-6">
                 <span className="inline-block w-2 h-2 rounded-full bg-primary"></span>
-                <span>PROJECT CONCEPTS & DIGITAL CAPABILITIES</span>
+                <span>SELECTED PROJECTS & DIGITAL CAPABILITIES</span>
               </div>
 
               <h1 className="font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface max-w-4xl tracking-tight">
                 Exploring Digital Solutions Through
                 <span className="text-blue-500 font-semibold">
-                  {" "}Project Concepts.
+                  {" "}Projects.
                 </span>
               </h1>
 
               <p className="font-body-lg text-body-lg text-on-surface-variant max-w-3xl mt-6">
-                Explore illustrative project concepts from TRIONCE across web
-                development, cloud platforms, e-commerce, healthcare, AI
+                Explore selected TRIONCE projects and illustrative concepts across web
+                development, e-commerce, cloud platforms, healthcare, AI
                 automation, industrial IoT and property technology. Each
-                concept highlights the challenges a digital product can
-                address and the technologies that may support it.
+                project highlights a practical digital experience and the
+                technologies used or considered for it.
               </p>
 
               <div className="w-full grid grid-cols-1 sm:grid-cols-3 gap-4 lg:gap-6 mt-14">
@@ -237,8 +284,7 @@ function OurWork() {
               <div className="hidden lg:flex items-center gap-2 text-on-surface-variant font-label-sm text-label-sm shrink-0">
                 <span className="w-2 h-2 rounded-full bg-secondary"></span>
                 <span aria-live="polite">
-                  Showing {visibleProjects.length} project{" "}
-                  {visibleProjects.length === 1 ? "concept" : "concepts"}
+                  Showing {visibleProjects.length} {visibleProjects.length === 1 ? "project" : "projects"}
                 </span>
               </div>
             </div>
@@ -251,21 +297,33 @@ function OurWork() {
                   key={project.id}
                   className="bg-surface-container-lowest rounded-xl shadow-md overflow-hidden grid grid-cols-1 lg:grid-cols-12 gap-0 group hover:shadow-xl transition-all duration-300"
                 >
-                  <div className="lg:col-span-5 relative min-h-75 lg:min-h-full overflow-hidden bg-surface-container">
-                    <img
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                      src={project.image}
-                      alt={project.alt}
-                      loading="lazy"
-                    />
-                    <div className="absolute inset-0 bg-linear-to-t from-inverse-surface/80 via-transparent to-transparent"></div>
-                    <div className="absolute bottom-6 left-6 right-6 flex flex-wrap items-center gap-2">
-                      <span className="px-2.5 py-1 rounded bg-surface-container-lowest text-primary font-label-sm text-label-sm shadow-sm">
-                        {project.label}
-                      </span>
-                      <span className="px-2.5 py-1 rounded bg-inverse-surface/80 text-on-primary font-label-sm text-label-sm backdrop-blur-sm">
-                        Illustrative Concept
-                      </span>
+                  <div className="lg:col-span-5 relative w-full flex items-center justify-center self-center p-3 sm:p-4 lg:p-3">
+                    <div className="relative w-full aspect-video overflow-hidden rounded-lg bg-slate-100">
+                      {project.image ? (
+                        <img
+                          className="absolute inset-0 w-full h-full object-contain object-center"
+                          src={project.image}
+                          alt={project.alt}
+                          loading="lazy"
+                        />
+                      ) : (
+                        <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-6 bg-linear-to-br from-slate-950 via-indigo-950 to-slate-800 text-white">
+                          <span className="material-symbols-outlined text-5xl mb-3">sports_esports</span>
+                          <span className="text-xs tracking-[0.25em] text-indigo-200 mb-3">STUDENTS UNITE</span>
+                          <span className="text-2xl sm:text-3xl font-bold leading-tight">द जंतर मंतर रन</span>
+                          <span className="mt-2 text-xs sm:text-sm tracking-widest text-indigo-200">THE JANTAR MANTAR RUN</span>
+                          <span className="mt-5 px-5 py-2 rounded-full border border-white/60 text-sm font-semibold">PLAY GAME ↗</span>
+                        </div>
+                      )}
+                      <div className="absolute inset-0 bg-linear-to-t from-slate-950/60 via-transparent to-transparent pointer-events-none" />
+                      <div className="absolute bottom-3 left-3 right-3 flex flex-wrap items-center gap-2">
+                        <span className="px-2.5 py-1 rounded bg-white text-blue-600 text-xs shadow-sm">
+                          {project.label}
+                        </span>
+                        <span className="px-2.5 py-1 rounded bg-slate-950/80 text-white text-xs backdrop-blur-sm">
+                          {project.demoUrl ? "Live Project" : "Illustrative Concept"}
+                        </span>
+                      </div>
                     </div>
                   </div>
 
@@ -273,10 +331,10 @@ function OurWork() {
                     <div>
                       <div className="flex items-center justify-between gap-4 mb-3">
                         <span className="font-label-sm text-label-sm text-secondary uppercase tracking-wider font-semibold">
-                          TRIONCE PROJECT CONCEPT {project.number}
+                          {project.demoUrl ? "TRIONCE LIVE PROJECT" : "TRIONCE PROJECT CONCEPT"} {project.number}
                         </span>
                         <span className="font-label-sm text-label-sm text-on-surface-variant">
-                          Example use case
+                          {project.demoUrl ? "Deployed website" : "Example use case"}
                         </span>
                       </div>
 
@@ -322,7 +380,7 @@ function OurWork() {
                         </div>
                         <div className="bg-surface-container p-4 rounded-lg">
                           <h3 className="font-label-sm text-label-sm text-on-surface font-semibold mb-2">
-                            Example technologies
+                            {project.id === "apex-forge-gym" ? "Platform & highlights" : project.demoUrl ? "Technology stack" : "Example technologies"}
                           </h3>
                           <div className="flex flex-wrap gap-1.5">
                             {project.stack.map((item) => (
@@ -342,15 +400,32 @@ function OurWork() {
                       <span className="font-label-sm text-label-sm text-on-surface-variant">
                         Scope and technology depend on project requirements.
                       </span>
-                      <Link
-                        to="/contact"
-                        className="inline-flex items-center gap-1.5 font-label-lg text-label-lg text-primary hover:text-primary-container transition-colors"
-                      >
-                        Discuss a similar project
-                        <span className="material-symbols-outlined text-body-lg">
-                          arrow_forward
-                        </span>
-                      </Link>
+
+                      <div className="flex flex-wrap items-center gap-4">
+                        {project.demoUrl && (
+                          <a
+                            href={project.demoUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg shadow-sm hover:opacity-90 transition-opacity"
+                          >
+                            View Live Demo
+                            <span className="material-symbols-outlined text-body-lg">
+                              open_in_new
+                            </span>
+                          </a>
+                        )}
+
+                        <Link
+                          to="/contact"
+                          className="inline-flex items-center gap-1.5 font-label-lg text-label-lg text-primary hover:text-primary-container transition-colors"
+                        >
+                          Discuss a similar project
+                          <span className="material-symbols-outlined text-body-lg">
+                            arrow_forward
+                          </span>
+                        </Link>
+                      </div>
                     </div>
                   </div>
                 </article>
@@ -358,7 +433,7 @@ function OurWork() {
 
               {visibleProjects.length === 0 && (
                 <p className="text-center text-on-surface-variant">
-                  No project concepts found in this category.
+                  No projects found in this category.
                 </p>
               )}
             </div>
