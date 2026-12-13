@@ -180,7 +180,7 @@ function OurWork() {
 
               <h1 className="font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface max-w-4xl tracking-tight">
                 Exploring Digital Solutions Through
-                <span className="bg-linear-to-r from-primary via-primary-container to-secondary bg-clip-text text-transparent">
+                <span className="text-blue-500 font-semibold">
                   {" "}Project Concepts.
                 </span>
               </h1>

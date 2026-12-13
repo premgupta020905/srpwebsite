@@ -60,8 +60,7 @@ function Industries() {
           </div>
 
           <h1 className="font-display-lg text-display-lg max-w-4xl text-on-surface tracking-tight leading-tight">
-            Architecting Digital Transformation Across
-            <span className="text-blue-500 font-semibold">Industries We Support</span>
+            Architecting Digital Transformation Across <span className="text-blue-500 font-semibold">Industries We Support</span>
 
           </h1>
 
