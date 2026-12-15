@@ -6,44 +6,55 @@ function Insights() {
   const [newsletterSubmitted, setNewsletterSubmitted] = useState(false);
 
   useEffect(() => {
-    const title = "Technology Insights & Engineering Guides | TRIONCE";
+    const title = "Technology Insights & Software Engineering Guides | TRIONCE";
+
     const description =
-      "Explore practical insights on cloud architecture, generative AI, FinOps, cybersecurity, modern frontend development and software engineering from TRIONCE.";
+      "Explore TRIONCE technology insights on AI, cloud architecture, cybersecurity, FinOps, software engineering and modern web development. Read practical guides and technical explainers.";
 
     document.title = title;
 
     const setMeta = (key, content, attribute = "name") => {
       let element = document.querySelector(`meta[${attribute}="${key}"]`);
+
       if (!element) {
         element = document.createElement("meta");
         element.setAttribute(attribute, key);
         document.head.appendChild(element);
       }
+
       element.setAttribute("content", content);
     };
 
+    // Basic SEO
     setMeta("description", description);
+    setMeta("robots", "index, follow");
+
+    // Open Graph
     setMeta("og:title", title, "property");
     setMeta("og:description", description, "property");
     setMeta("og:type", "website", "property");
     setMeta("og:url", "https://trionce.in/insights", "property");
     setMeta("og:site_name", "TRIONCE", "property");
+
+    // Twitter
     setMeta("twitter:card", "summary_large_image");
     setMeta("twitter:title", title);
     setMeta("twitter:description", description);
 
+    // Canonical URL
     let canonical = document.querySelector('link[rel="canonical"]');
+
     if (!canonical) {
       canonical = document.createElement("link");
       canonical.rel = "canonical";
       document.head.appendChild(canonical);
     }
+
     canonical.href = "https://trionce.in/insights";
   }, []);
 
   return (
     <>
-      
       <main className="w-full pt-20 bg-surface">
         <div className="flex flex-col w-full">
           <section className="relative w-full px-6 lg:px-12 py-16 bg-surface overflow-hidden">
@@ -66,7 +77,9 @@ function Insights() {
                     Navigating Enterprise Tech Frontiers with Rigor.
                   </h1>
                   <p className="font-body-lg text-body-lg text-on-surface-variant max-w-3xl leading-relaxed">
-                    Explore practical perspectives, technical explainers and implementation considerations across modern software, cloud platforms, AI and digital product engineering.
+                    Explore practical perspectives, technical explainers and
+                    implementation considerations across modern software, cloud
+                    platforms, AI and digital product engineering.
                   </p>
                 </div>
                 <div className="lg:col-span-4 flex lg:justify-end">
@@ -397,10 +410,10 @@ function Insights() {
                     </div>
                   </div>
                   <div className="relative z-10 flex items-center justify-between text-xs text-on-primary-container">
-                    <span>
-                      Conceptual architecture example
+                    <span>Conceptual architecture example</span>
+                    <span className="font-mono">
+                      TOPIC: EVENT-DRIVEN SYSTEMS
                     </span>
-                    <span className="font-mono">TOPIC: EVENT-DRIVEN SYSTEMS</span>
                   </div>
                 </div>
 
@@ -415,10 +428,15 @@ function Insights() {
                       </span>
                     </div>
                     <h2 className="font-headline-lg text-headline-lg text-on-surface tracking-tight leading-snug">
-                      Understanding Event-Driven Architecture with Kafka and Microservices
+                      Understanding Event-Driven Architecture with Kafka and
+                      Microservices
                     </h2>
                     <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-                      An overview of how event-driven systems use message brokers, independent services and asynchronous communication. Consider partitioning, message ordering, retries, observability and data consistency when designing a distributed application.
+                      An overview of how event-driven systems use message
+                      brokers, independent services and asynchronous
+                      communication. Consider partitioning, message ordering,
+                      retries, observability and data consistency when designing
+                      a distributed application.
                     </p>
 
                     <div className="grid grid-cols-3 gap-3 my-2 p-3 bg-surface-container-low rounded-lg">
@@ -450,7 +468,6 @@ function Insights() {
                   </div>
                   <div className="pt-6 border-t border-outline-variant/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                     <div className="flex items-center gap-3">
-                      
                       <div>
                         <div className="font-label-lg text-label-lg text-on-surface">
                           TRIONCE Editorial
@@ -500,7 +517,8 @@ function Insights() {
                   </h2>
                 </div>
                 <p className="font-body-md text-body-md text-on-surface-variant max-w-md">
-                  Explore introductory guides and practical considerations for teams planning, building and improving digital products.
+                  Explore introductory guides and practical considerations for
+                  teams planning, building and improving digital products.
                 </p>
               </div>
 
@@ -541,15 +559,17 @@ function Insights() {
                       </div>
                     </div>
                     <h3 className="card-title font-headline-sm text-headline-sm text-on-surface leading-snug line-clamp-2 hover:text-primary transition cursor-pointer">
-                      Understanding Retrieval-Augmented Generation (RAG) for Business Applications
+                      Understanding Retrieval-Augmented Generation (RAG) for
+                      Business Applications
                     </h3>
                     <p className="card-excerpt font-body-sm text-body-sm text-on-surface-variant line-clamp-3">
-                      Learn how retrieval, embeddings and language models can work together to ground AI-generated responses in relevant information.
+                      Learn how retrieval, embeddings and language models can
+                      work together to ground AI-generated responses in relevant
+                      information.
                     </p>
                   </div>
                   <div className="pt-6 mt-4 border-t border-outline-variant/30 flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      
                       <div className="flex flex-col">
                         <span className="card-author font-label-sm text-label-sm text-on-surface">
                           TRIONCE Editorial
@@ -608,15 +628,17 @@ function Insights() {
                       </div>
                     </div>
                     <h3 className="card-title font-headline-sm text-headline-sm text-on-surface leading-snug line-clamp-2 hover:text-primary transition cursor-pointer">
-                      Cloud Cost Optimization: FinOps Practices for Growing Applications
+                      Cloud Cost Optimization: FinOps Practices for Growing
+                      Applications
                     </h3>
                     <p className="card-excerpt font-body-sm text-body-sm text-on-surface-variant line-clamp-3">
-                      Understand cloud cost visibility, resource sizing, autoscaling and usage monitoring to make infrastructure spending easier to manage.
+                      Understand cloud cost visibility, resource sizing,
+                      autoscaling and usage monitoring to make infrastructure
+                      spending easier to manage.
                     </p>
                   </div>
                   <div className="pt-6 mt-4 border-t border-outline-variant/30 flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      
                       <div className="flex flex-col">
                         <span className="card-author font-label-sm text-label-sm text-on-surface">
                           TRIONCE Editorial
@@ -675,15 +697,17 @@ function Insights() {
                       </div>
                     </div>
                     <h3 className="card-title font-headline-sm text-headline-sm text-on-surface leading-snug line-clamp-2 hover:text-primary transition cursor-pointer">
-                      Modern Frontend Development: Comparing Rendering Approaches
+                      Modern Frontend Development: Comparing Rendering
+                      Approaches
                     </h3>
                     <p className="card-excerpt font-body-sm text-body-sm text-on-surface-variant line-clamp-3">
-                      Explore client-side rendering, server-side rendering, static generation and the trade-offs that influence frontend performance and user experience.
+                      Explore client-side rendering, server-side rendering,
+                      static generation and the trade-offs that influence
+                      frontend performance and user experience.
                     </p>
                   </div>
                   <div className="pt-6 mt-4 border-t border-outline-variant/30 flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      
                       <div className="flex flex-col">
                         <span className="card-author font-label-sm text-label-sm text-on-surface">
                           TRIONCE Editorial
@@ -742,15 +766,17 @@ function Insights() {
                       </div>
                     </div>
                     <h3 className="card-title font-headline-sm text-headline-sm text-on-surface leading-snug line-clamp-2 hover:text-primary transition cursor-pointer">
-                      Zero-Trust Security: Identity, Access and Service Communication
+                      Zero-Trust Security: Identity, Access and Service
+                      Communication
                     </h3>
                     <p className="card-excerpt font-body-sm text-body-sm text-on-surface-variant line-clamp-3">
-                      Review the principles behind least-privilege access, service identity, mutual TLS and secure communication between application components.
+                      Review the principles behind least-privilege access,
+                      service identity, mutual TLS and secure communication
+                      between application components.
                     </p>
                   </div>
                   <div className="pt-6 mt-4 border-t border-outline-variant/30 flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      
                       <div className="flex flex-col">
                         <span className="card-author font-label-sm text-label-sm text-on-surface">
                           TRIONCE Editorial
@@ -812,12 +838,13 @@ function Insights() {
                       Edge AI and Computer Vision: An Introduction
                     </h3>
                     <p className="card-excerpt font-body-sm text-body-sm text-on-surface-variant line-clamp-3">
-                      Learn how computer vision models can process image data near its source, and consider deployment, hardware, latency and monitoring requirements.
+                      Learn how computer vision models can process image data
+                      near its source, and consider deployment, hardware,
+                      latency and monitoring requirements.
                     </p>
                   </div>
                   <div className="pt-6 mt-4 border-t border-outline-variant/30 flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      
                       <div className="flex flex-col">
                         <span className="card-author font-label-sm text-label-sm text-on-surface">
                           TRIONCE Editorial
@@ -879,12 +906,13 @@ function Insights() {
                       Building a Reliable Software Delivery Workflow
                     </h3>
                     <p className="card-excerpt font-body-sm text-body-sm text-on-surface-variant line-clamp-3">
-                      Explore code reviews, automated testing, staged releases, monitoring and rollback planning as parts of a dependable development process.
+                      Explore code reviews, automated testing, staged releases,
+                      monitoring and rollback planning as parts of a dependable
+                      development process.
                     </p>
                   </div>
                   <div className="pt-6 mt-4 border-t border-outline-variant/30 flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      
                       <div className="flex flex-col">
                         <span className="card-author font-label-sm text-label-sm text-on-surface">
                           TRIONCE Editorial
@@ -921,7 +949,9 @@ function Insights() {
                   </h2>
                 </div>
                 <p className="font-body-md text-body-md text-on-surface-variant max-w-lg">
-                  Use these topic summaries as starting points for further research. They are educational overviews, not published benchmark reports or downloadable research papers.
+                  Use these topic summaries as starting points for further
+                  research. They are educational overviews, not published
+                  benchmark reports or downloadable research papers.
                 </p>
               </div>
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
@@ -972,7 +1002,9 @@ function Insights() {
                         </div>
                       </div>
                       <p className="font-body-sm text-body-sm text-on-surface-variant pt-2">
-                        A starting point for comparing tools and approaches across application architecture, cloud infrastructure, security and developer experience.
+                        A starting point for comparing tools and approaches
+                        across application architecture, cloud infrastructure,
+                        security and developer experience.
                       </p>
                     </div>
                   </div>
@@ -982,7 +1014,8 @@ function Insights() {
                         verified_user
                       </span>
                       <span>
-                        Review current documentation and project requirements before selecting tools
+                        Review current documentation and project requirements
+                        before selecting tools
                       </span>
                     </div>
                     <a
@@ -1018,7 +1051,8 @@ function Insights() {
                           Generative AI in Business Applications
                         </h4>
                         <p className="font-body-sm text-body-sm text-on-surface-variant">
-                          Planning considerations for deploying generative AI in business environments.
+                          Planning considerations for deploying generative AI in
+                          business environments.
                         </p>
                       </div>
                     </div>
@@ -1050,7 +1084,8 @@ function Insights() {
                           </span>
                         </div>
                         <h4 className="font-headline-sm text-headline-sm text-on-surface leading-tight">
-                          Modernizing Legacy Applications: Patterns and Trade-offs
+                          Modernizing Legacy Applications: Patterns and
+                          Trade-offs
                         </h4>
                         <p className="font-body-sm text-body-sm text-on-surface-variant">
                           Strangler Fig pattern architectures for legacy
@@ -1089,7 +1124,8 @@ function Insights() {
                           Composable Software Architecture: Core Concepts
                         </h4>
                         <p className="font-body-sm text-body-sm text-on-surface-variant">
-                          A conceptual overview of service communication and API design options.
+                          A conceptual overview of service communication and API
+                          design options.
                         </p>
                       </div>
                     </div>
@@ -1165,7 +1201,9 @@ function Insights() {
                       Designing Scalable Backend Applications with Go and Redis
                     </h3>
                     <p className="font-body-sm text-body-sm text-on-surface-variant">
-                      An introductory look at connection management, caching, concurrency and the design choices behind backend services.
+                      An introductory look at connection management, caching,
+                      concurrency and the design choices behind backend
+                      services.
                     </p>
                     <div className="pt-4 mt-2 border-t border-outline-variant/30 flex items-center justify-between">
                       <span className="font-label-sm text-label-sm text-on-surface-variant">
@@ -1219,10 +1257,12 @@ function Insights() {
                       AI Infrastructure & Fintech · Video Roundtable
                     </div>
                     <h3 className="font-headline-sm text-headline-sm text-on-surface font-bold hover:text-primary transition cursor-pointer">
-                      Beyond Prompt Engineering: Understanding AI Agents and Workflows
+                      Beyond Prompt Engineering: Understanding AI Agents and
+                      Workflows
                     </h3>
                     <p className="font-body-sm text-body-sm text-on-surface-variant">
-                      Explore how AI agents can use tools, coordinate multi-step tasks and fit into carefully designed business workflows.
+                      Explore how AI agents can use tools, coordinate multi-step
+                      tasks and fit into carefully designed business workflows.
                     </p>
                     <div className="pt-4 mt-2 border-t border-outline-variant/30 flex items-center justify-between">
                       <span className="font-label-sm text-label-sm text-on-surface-variant">
@@ -1262,7 +1302,9 @@ function Insights() {
                     Get Practical Technology Insights from TRIONCE
                   </h2>
                   <p className="font-body-md text-body-md text-on-primary-container leading-relaxed">
-                    Follow practical perspectives on web development, software architecture, cloud platforms, automation and AI for business applications.
+                    Follow practical perspectives on web development, software
+                    architecture, cloud platforms, automation and AI for
+                    business applications.
                   </p>
                 </div>
 
@@ -1317,7 +1359,8 @@ function Insights() {
                     check_circle
                   </span>
                   <span>
-                    This newsletter form is a design preview and is not connected to an email subscription service yet.
+                    This newsletter form is a design preview and is not
+                    connected to an email subscription service yet.
                   </span>
                 </div>
                 <div className="flex flex-wrap items-center justify-between text-xs text-on-primary-container gap-3 pt-2">
@@ -1326,7 +1369,8 @@ function Insights() {
                       lock
                     </span>
                     <span>
-                      Newsletter sign-up will be enabled when an email subscription service is connected.
+                      Newsletter sign-up will be enabled when an email
+                      subscription service is connected.
                     </span>
                   </div>
                   <span className="font-mono">
@@ -1338,7 +1382,6 @@ function Insights() {
           </section>
         </div>
       </main>
-     
     </>
   );
 }

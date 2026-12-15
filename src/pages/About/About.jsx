@@ -4,9 +4,10 @@ import { Link } from "react-router-dom";
 function About() {
   useEffect(() => {
     const pageTitle =
-      "About TRIONCE | Digital Solutions, Web Development & Automation";
+      "About TRIONCE | Digital Solutions & Web Development Company";
+
     const pageDescription =
-      "Get to know TRIONCE, a digital solutions partner helping businesses build websites, custom software, automation and stronger digital experiences.";
+      "Learn about TRIONCE, a digital solutions company offering website development, custom software, AI automation and digital growth services for businesses.";
 
     document.title = pageTitle;
 
@@ -22,23 +23,32 @@ function About() {
       element.setAttribute("content", content);
     };
 
+    // Basic SEO
     setMeta("name", "description", pageDescription);
+    setMeta("name", "robots", "index, follow");
+
+    // Open Graph
     setMeta("property", "og:title", pageTitle);
     setMeta("property", "og:description", pageDescription);
     setMeta("property", "og:type", "website");
     setMeta("property", "og:url", "https://trionce.in/about");
+    setMeta("property", "og:site_name", "TRIONCE");
 
+    // Twitter
+    setMeta("name", "twitter:card", "summary_large_image");
+    setMeta("name", "twitter:title", pageTitle);
+    setMeta("name", "twitter:description", pageDescription);
+
+    // Canonical URL
     let canonical = document.head.querySelector('link[rel="canonical"]');
+
     if (!canonical) {
       canonical = document.createElement("link");
       canonical.setAttribute("rel", "canonical");
       document.head.appendChild(canonical);
     }
-    canonical.setAttribute("href", "https://trionce.in/about");
 
-    return () => {
-      document.title = "TRIONCE | Digital Solutions";
-    };
+    canonical.setAttribute("href", "https://trionce.in/about");
   }, []);
 
   const pillars = [
@@ -138,8 +148,7 @@ function About() {
               </div>
 
               <h1 className="font-display-lg text-display-lg-mobile lg:text-display-lg text-on-surface tracking-tight mb-6">
-                A Smarter Way to Build Your{" "}
-                <br></br>
+                A Smarter Way to Build Your <br></br>
                 <span className="text-blue-500 font-semibold">
                   Digital Presence.
                 </span>
@@ -232,9 +241,9 @@ function About() {
 
                 <div className="space-y-4 font-body-md text-body-md text-on-surface-variant leading-relaxed">
                   <p>
-                    Building a strong digital presence can involve many
-                    moving parts: a website, business tools, customer
-                    communication, automation and ongoing improvements.
+                    Building a strong digital presence can involve many moving
+                    parts: a website, business tools, customer communication,
+                    automation and ongoing improvements.
                   </p>
                   <p>
                     Managing these needs separately can make it harder to keep

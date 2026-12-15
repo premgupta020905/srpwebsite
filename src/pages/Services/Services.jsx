@@ -3,49 +3,55 @@ import { Link } from "react-router-dom";
 function Services() {
   useEffect(() => {
     const pageTitle =
-      "Digital Services | Web Development, AI Automation & Marketing | TRIONCE";
+      "Web Development, AI Automation & Digital Services | TRIONCE";
+
     const pageDescription =
-      "Explore TRIONCE digital services including website and web app development, mobile apps, custom software, AI automation, digital marketing, UI/UX design and cloud solutions.";
+      "Explore TRIONCE services including website development, web applications, mobile apps, custom software, AI automation, digital marketing, UI/UX design and cloud solutions.";
 
     document.title = pageTitle;
 
-    const setMeta = (selector, attribute, value) => {
-      let element = document.head.querySelector(selector);
+    const setMeta = (name, content, attribute = "name") => {
+      let element = document.querySelector(`meta[${attribute}="${name}"]`);
 
       if (!element) {
         element = document.createElement("meta");
-        if (selector.includes("name=")) {
-          element.setAttribute("name", selector.match(/name="([^"]+)"/)[1]);
-        } else if (selector.includes("property=")) {
-          element.setAttribute(
-            "property",
-            selector.match(/property="([^"]+)"/)[1],
-          );
-        }
+        element.setAttribute(attribute, name);
         document.head.appendChild(element);
       }
 
-      element.setAttribute(attribute, value);
+      element.setAttribute("content", content);
     };
 
-    setMeta('meta[name="description"]', "content", pageDescription);
-    setMeta('meta[property="og:title"]', "content", pageTitle);
-    setMeta('meta[property="og:description"]', "content", pageDescription);
-    setMeta('meta[property="og:type"]', "content", "website");
-    setMeta('meta[property="og:url"]', "content", "https://trionce.in/services");
+    // Basic SEO
+    setMeta("description", pageDescription);
+    setMeta("robots", "index, follow");
 
-    let canonical = document.head.querySelector('link[rel="canonical"]');
+    // Open Graph
+    setMeta("og:title", pageTitle, "property");
+    setMeta("og:description", pageDescription, "property");
+    setMeta("og:type", "website", "property");
+    setMeta("og:url", "https://trionce.in/services", "property");
+    setMeta("og:site_name", "TRIONCE", "property");
+
+    // Twitter
+    setMeta("twitter:card", "summary_large_image");
+    setMeta("twitter:title", pageTitle);
+    setMeta("twitter:description", pageDescription);
+
+    // Canonical URL
+    let canonical = document.querySelector('link[rel="canonical"]');
+
     if (!canonical) {
       canonical = document.createElement("link");
       canonical.setAttribute("rel", "canonical");
       document.head.appendChild(canonical);
     }
+
     canonical.setAttribute("href", "https://trionce.in/services");
   }, []);
 
   return (
     <>
-      
       <main className="w-full pt-7 bg-surface">
         <div className="flex flex-col w-full">
           <div className="relative w-full overflow-hidden">
@@ -67,9 +73,10 @@ function Services() {
                     in India and Beyond.
                   </h1>
                   <p className="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-8 leading-relaxed">
-                    From business websites and web applications to custom software,
-                    AI-powered workflows and digital marketing, TRIONCE helps
-                    businesses build, improve and grow their digital presence.
+                    From business websites and web applications to custom
+                    software, AI-powered workflows and digital marketing,
+                    TRIONCE helps businesses build, improve and grow their
+                    digital presence.
                   </p>
                   <div className="flex flex-wrap items-center gap-4 mb-10">
                     <Link
@@ -241,7 +248,9 @@ function Services() {
                         <span className="material-symbols-outlined text-secondary text-[16px]">
                           check_circle
                         </span>
-                        <span>Performance and accessibility best practices</span>
+                        <span>
+                          Performance and accessibility best practices
+                        </span>
                       </div>
                     </div>
                   </div>
@@ -617,8 +626,8 @@ function Services() {
                     </h3>
                     <p className="font-body-sm text-body-sm text-on-surface-variant mb-5">
                       Fractional executive leadership, rigorous codebase audits,
-                      cybersecurity assessments, and End-to-End/365 mission-critical
-                      support agreements.
+                      cybersecurity assessments, and End-to-End/365
+                      mission-critical support agreements.
                     </p>
                     <div className="space-y-2 mb-6">
                       <div className="flex items-center gap-2 text-on-surface font-body-sm text-body-sm">
@@ -817,9 +826,9 @@ function Services() {
                     Staff Augmentation
                   </h3>
                   <p className="font-body-md text-body-md text-on-surface-variant mb-6">
-                    Seamlessly plug experienced software and design professionals, cloud
-                    architects, and designers straight into your internal
-                    engineering teams.
+                    Seamlessly plug experienced software and design
+                    professionals, cloud architects, and designers straight into
+                    your internal engineering teams.
                   </p>
                   <div className="p-4 rounded-lg bg-surface-container-low mb-6">
                     <div className="font-label-sm text-label-sm text-primary uppercase mb-1">
@@ -1129,7 +1138,8 @@ function Services() {
                 </h4>
                 <p className="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
                   Automated regression suites, load testing for high
-                  concurrency, and security checks informed by project requirements.
+                  concurrency, and security checks informed by project
+                  requirements.
                 </p>
               </div>
 
@@ -1154,8 +1164,8 @@ function Services() {
                   Optimization
                 </h4>
                 <p className="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
-                  End-to-End SLA monitoring, continuous conversion optimization, and
-                  proactive performance enhancement.
+                  End-to-End SLA monitoring, continuous conversion optimization,
+                  and proactive performance enhancement.
                 </p>
               </div>
             </div>
@@ -1234,7 +1244,6 @@ function Services() {
           </section>
         </div>
       </main>
-      
     </>
   );
 }

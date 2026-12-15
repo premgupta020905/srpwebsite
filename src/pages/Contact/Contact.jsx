@@ -14,38 +14,50 @@ console.log("EmailJS Config:", {
 
 function Contact() {
   useEffect(() => {
-    const title = "Contact TRIONCE | Discuss Your Digital Project";
+    const title = "Contact TRIONCE | Start Your Website or Software Project";
+
     const description =
-      "Contact TRIONCE to discuss website development, custom software, AI automation, cloud solutions and digital project requirements.";
+      "Get in touch with TRIONCE for website development, custom software, e-commerce, AI automation and digital solutions. Share your project requirements and discuss the next steps.";
 
     document.title = title;
 
     const setMeta = (key, content, attribute = "name") => {
       let element = document.querySelector(`meta[${attribute}="${key}"]`);
+
       if (!element) {
         element = document.createElement("meta");
         element.setAttribute(attribute, key);
         document.head.appendChild(element);
       }
+
       element.setAttribute("content", content);
     };
 
+    // Basic SEO
     setMeta("description", description);
+    setMeta("robots", "index, follow");
+
+    // Open Graph
     setMeta("og:title", title, "property");
     setMeta("og:description", description, "property");
     setMeta("og:type", "website", "property");
     setMeta("og:url", "https://trionce.in/contact", "property");
     setMeta("og:site_name", "TRIONCE", "property");
-    setMeta("twitter:card", "summary");
+
+    // Twitter
+    setMeta("twitter:card", "summary_large_image");
     setMeta("twitter:title", title);
     setMeta("twitter:description", description);
 
+    // Canonical URL
     let canonical = document.querySelector('link[rel="canonical"]');
+
     if (!canonical) {
       canonical = document.createElement("link");
       canonical.rel = "canonical";
       document.head.appendChild(canonical);
     }
+
     canonical.href = "https://trionce.in/contact";
   }, []);
 
@@ -147,12 +159,14 @@ function Contact() {
             </div>
             <h1 className="font-display-lg text-display-lg text-on-surface tracking-tight leading-[1.1] mb-6">
               Let’s Architect Your{" "}
-              <span className="text-transparent bg-clip-text bg-linear-to-r from-primary to-secondary-container">
+              <span className="text-blue-500 font-semibold">
                 Digital Future.
               </span>
             </h1>
             <p className="font-body-lg text-body-lg text-on-surface-variant max-w-3xl mb-10 leading-relaxed">
-              Tell us what you want to build, improve or automate. Share your goals and requirements, and the TRIONCE team can review your enquiry and discuss possible next steps.
+              Tell us what you want to build, improve or automate. Share your
+              goals and requirements, and the TRIONCE team can review your
+              enquiry and discuss possible next steps.
             </p>
             <div className="w-full grid grid-cols-2 md:grid-cols-4 gap-3">
               <div className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-surface-container-low shadow-sm">
@@ -530,7 +544,9 @@ function Contact() {
                         Project documents
                       </p>
                       <p className="font-body-sm text-body-sm text-on-surface-variant mt-1">
-                        This form does not upload attachments. If you have a project brief or RFP, mention that in the message and the team can discuss a suitable way to share it.
+                        This form does not upload attachments. If you have a
+                        project brief or RFP, mention that in the message and
+                        the team can discuss a suitable way to share it.
                       </p>
                     </div>
                   </div>
@@ -717,7 +733,8 @@ function Contact() {
                     </div>
 
                     <p className="font-body-sm text-body-sm text-on-surface-variant">
-                      TRIONCE works with businesses in India on websites, software and digital solutions.
+                      TRIONCE works with businesses in India on websites,
+                      software and digital solutions.
                     </p>
                   </div>
 
@@ -731,7 +748,8 @@ function Contact() {
                     </div>
 
                     <p className="font-body-sm text-body-sm text-on-surface-variant">
-                      Project discussions can also cover remote collaboration with businesses in international markets.
+                      Project discussions can also cover remote collaboration
+                      with businesses in international markets.
                     </p>
                   </div>
 
@@ -745,7 +763,8 @@ function Contact() {
                     </div>
 
                     <p className="font-body-sm text-body-sm text-on-surface-variant">
-                      Communication methods, project updates and meeting times can be agreed based on the project.
+                      Communication methods, project updates and meeting times
+                      can be agreed based on the project.
                     </p>
                   </div>
                 </div>
@@ -762,7 +781,10 @@ function Contact() {
                     Your Enquiry
                   </h4>
                   <p className="font-body-sm text-body-sm text-on-surface-variant mt-1">
-                    Please avoid submitting passwords, payment details or other sensitive information through this form. If a project requires confidential information, discuss a suitable sharing process with the team first.
+                    Please avoid submitting passwords, payment details or other
+                    sensitive information through this form. If a project
+                    requires confidential information, discuss a suitable
+                    sharing process with the team first.
                   </p>
                 </div>
               </div>
@@ -780,7 +802,8 @@ function Contact() {
               What happens after you submit?
             </h2>
             <p className="font-body-lg text-body-lg text-on-surface-variant mt-3">
-              A simple overview of how a project enquiry can move from an initial conversation to a defined scope and delivery plan.
+              A simple overview of how a project enquiry can move from an
+              initial conversation to a defined scope and delivery plan.
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative">
@@ -797,7 +820,8 @@ function Contact() {
                 Review Your Enquiry
               </h3>
               <p className="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
-                We review the information you share, identify the main goals and note any questions that need clarification.
+                We review the information you share, identify the main goals and
+                note any questions that need clarification.
               </p>
             </div>
             <div className="p-6 rounded-xl bg-surface-container-low shadow-sm hover:shadow-md transition-shadow relative">
@@ -813,7 +837,8 @@ function Contact() {
                 Initial Discussion
               </h3>
               <p className="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
-                If the project is a potential fit, we can discuss requirements, priorities, constraints and possible approaches.
+                If the project is a potential fit, we can discuss requirements,
+                priorities, constraints and possible approaches.
               </p>
             </div>
             <div className="p-6 rounded-xl bg-surface-container-low shadow-sm hover:shadow-md transition-shadow relative">
@@ -829,7 +854,8 @@ function Contact() {
                 Scope & Proposal
               </h3>
               <p className="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
-                Depending on the project, the next step may be a written scope, estimated timeline and proposal for your review.
+                Depending on the project, the next step may be a written scope,
+                estimated timeline and proposal for your review.
               </p>
             </div>
             <div className="p-6 rounded-xl bg-surface-container-low shadow-sm hover:shadow-md transition-shadow relative">
@@ -845,7 +871,8 @@ function Contact() {
                 Project Kickoff
               </h3>
               <p className="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
-                Once the scope, terms and working arrangements are agreed, the project can move into planning and development.
+                Once the scope, terms and working arrangements are agreed, the
+                project can move into planning and development.
               </p>
             </div>
           </div>
@@ -861,7 +888,8 @@ function Contact() {
               Frequently Asked Questions
             </h2>
             <p className="font-body-md text-body-md text-on-surface-variant mt-2">
-              A few helpful answers about project discussions, requirements and working arrangements.
+              A few helpful answers about project discussions, requirements and
+              working arrangements.
             </p>
           </div>
           <div className="space-y-4" id="faq-container">
@@ -883,7 +911,9 @@ function Contact() {
               <div
                 className={`faq-content mt-3 pt-3 border-t border-surface-container-low font-body-md text-body-md text-on-surface-variant ${openFaq === 0 ? "block" : "hidden"}`}
               >
-                Response and proposal timelines depend on the project details and current workload. Share your target date in the enquiry form so the team can review it.
+                Response and proposal timelines depend on the project details
+                and current workload. Share your target date in the enquiry form
+                so the team can review it.
               </div>
             </div>
             <div
@@ -904,7 +934,9 @@ function Contact() {
               <div
                 className={`faq-content mt-3 pt-3 border-t border-surface-container-low font-body-md text-body-md text-on-surface-variant ${openFaq === 1 ? "block" : "hidden"}`}
               >
-                You can mention your NDA requirements in the form. Any agreement would need to be reviewed and mutually accepted before confidential information is shared.
+                You can mention your NDA requirements in the form. Any agreement
+                would need to be reviewed and mutually accepted before
+                confidential information is shared.
               </div>
             </div>
             <div
@@ -925,7 +957,9 @@ function Contact() {
               <div
                 className={`faq-content mt-3 pt-3 border-t border-surface-container-low font-body-md text-body-md text-on-surface-variant ${openFaq === 2 ? "block" : "hidden"}`}
               >
-                Engagement options can be discussed after understanding the scope. Depending on the work, this may include a defined project scope or ongoing development support.
+                Engagement options can be discussed after understanding the
+                scope. Depending on the work, this may include a defined project
+                scope or ongoing development support.
               </div>
             </div>
             <div
@@ -946,7 +980,10 @@ function Contact() {
               <div
                 className={`faq-content mt-3 pt-3 border-t border-surface-container-low font-body-md text-body-md text-on-surface-variant ${openFaq === 3 ? "block" : "hidden"}`}
               >
-                TRIONCE is based in India and can discuss remote collaboration with businesses in other locations. Working hours and communication arrangements can be agreed during project discussions.
+                TRIONCE is based in India and can discuss remote collaboration
+                with businesses in other locations. Working hours and
+                communication arrangements can be agreed during project
+                discussions.
               </div>
             </div>
             <div
@@ -966,7 +1003,9 @@ function Contact() {
               <div
                 className={`faq-content mt-3 pt-3 border-t border-surface-container-low font-body-md text-body-md text-on-surface-variant ${openFaq === 4 ? "block" : "hidden"}`}
               >
-                Ownership, repository access, deliverables and infrastructure arrangements should be defined in the project agreement before work begins.
+                Ownership, repository access, deliverables and infrastructure
+                arrangements should be defined in the project agreement before
+                work begins.
               </div>
             </div>
           </div>

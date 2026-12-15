@@ -9,35 +9,52 @@ function OurWork() {
   const [activeCategory, setActiveCategory] = useState("all");
 
   useEffect(() => {
-    document.title = "Our Work & Digital Project Capabilities | TRIONCE";
+    const pageTitle =
+      "Our Work | Website Projects & Digital Solutions – TRIONCE";
 
     const description =
-      "Explore TRIONCE project work and illustrative digital concepts across e-commerce, web and cloud platforms, fintech, healthcare, AI automation, industrial IoT and PropTech.";
+      "Explore TRIONCE website projects, e-commerce stores and interactive web experiences, alongside illustrative concepts for AI, healthcare, fintech and other industries.";
 
-    const setMeta = (name, value, attribute = "name") => {
+    document.title = pageTitle;
+
+    const setMeta = (name, content, attribute = "name") => {
       let element = document.querySelector(`meta[${attribute}="${name}"]`);
+
       if (!element) {
         element = document.createElement("meta");
         element.setAttribute(attribute, name);
         document.head.appendChild(element);
       }
-      element.setAttribute("content", value);
+
+      element.setAttribute("content", content);
     };
 
+    // Basic SEO
     setMeta("description", description);
-    setMeta("og:title", "Our Work & Digital Project Capabilities | TRIONCE", "property");
+    setMeta("robots", "index, follow");
+
+    // Open Graph
+    setMeta("og:title", pageTitle, "property");
     setMeta("og:description", description, "property");
     setMeta("og:type", "website", "property");
     setMeta("og:url", "https://trionce.in/our-work", "property");
-    setMeta("twitter:card", "summary_large_image");
+    setMeta("og:site_name", "TRIONCE", "property");
 
+    // Twitter
+    setMeta("twitter:card", "summary_large_image");
+    setMeta("twitter:title", pageTitle);
+    setMeta("twitter:description", description);
+
+    // Canonical URL
     let canonical = document.querySelector('link[rel="canonical"]');
+
     if (!canonical) {
       canonical = document.createElement("link");
-      canonical.rel = "canonical";
+      canonical.setAttribute("rel", "canonical");
       document.head.appendChild(canonical);
     }
-    canonical.href = "https://trionce.in/our-work";
+
+    canonical.setAttribute("href", "https://trionce.in/our-work");
   }, []);
 
   const categories = [
@@ -70,7 +87,12 @@ function OurWork() {
         "Legacy financial workflows can make it difficult to connect services, maintain visibility and support changing customer expectations.",
       solution:
         "A modular platform concept using API-led integrations, event-driven services and role-based access controls.",
-      capabilities: ["Payment API integration", "Transaction dashboards", "Event-driven services", "Access management"],
+      capabilities: [
+        "Payment API integration",
+        "Transaction dashboards",
+        "Event-driven services",
+        "Access management",
+      ],
       stack: ["Node.js", "React", "Kafka", "Cloud infrastructure"],
     },
     {
@@ -89,7 +111,12 @@ function OurWork() {
         "Patients may need to move between separate channels for appointments, communication and personal health information.",
       solution:
         "A portal concept with appointment workflows, secure account access and integrations with approved healthcare systems.",
-      capabilities: ["Appointment workflows", "Patient portal UI", "Video consultation integration", "System integrations"],
+      capabilities: [
+        "Appointment workflows",
+        "Patient portal UI",
+        "Video consultation integration",
+        "System integrations",
+      ],
       stack: ["React", "Node.js", "WebRTC", "API integration"],
     },
     {
@@ -108,7 +135,12 @@ function OurWork() {
         "Operational data spread across machines and systems can make it harder to identify patterns and respond to issues.",
       solution:
         "A monitoring concept that brings device telemetry, dashboards and configurable alerts into a unified interface.",
-      capabilities: ["IoT data visualisation", "Operational dashboards", "Alert workflows", "Data integration"],
+      capabilities: [
+        "IoT data visualisation",
+        "Operational dashboards",
+        "Alert workflows",
+        "Data integration",
+      ],
       stack: ["Python", "MQTT", "Node.js", "Time-series database"],
     },
     {
@@ -127,7 +159,12 @@ function OurWork() {
         "Employees can spend time locating information across documents, knowledge bases and business tools.",
       solution:
         "A retrieval-based assistant concept with document indexing, permission-aware access and source-linked responses.",
-      capabilities: ["Document search", "Knowledge base integration", "Workflow automation", "Source-linked answers"],
+      capabilities: [
+        "Document search",
+        "Knowledge base integration",
+        "Workflow automation",
+        "Source-linked answers",
+      ],
       stack: ["Python", "FastAPI", "Vector search", "LLM APIs"],
     },
     {
@@ -146,7 +183,12 @@ function OurWork() {
         "Property information and customer enquiries may be managed across separate tools and manual processes.",
       solution:
         "A central platform concept for property listings, enquiry management, customer accounts and service requests.",
-      capabilities: ["Property listings", "Enquiry management", "Customer dashboards", "Third-party integrations"],
+      capabilities: [
+        "Property listings",
+        "Enquiry management",
+        "Customer dashboards",
+        "Third-party integrations",
+      ],
       stack: ["React", "Node.js", "PostgreSQL", "Maps APIs"],
     },
     {
@@ -164,7 +206,12 @@ function OurWork() {
         "Create an online shopping experience where visitors can explore a store and browse its products.",
       solution:
         "A full-stack JavaScript e-commerce project built with MongoDB, Express.js, React and Node.js.",
-      capabilities: ["Online storefront", "Product browsing", "Shopping experience", "Responsive web interface"],
+      capabilities: [
+        "Online storefront",
+        "Product browsing",
+        "Shopping experience",
+        "Responsive web interface",
+      ],
       stack: ["MongoDB", "Express.js", "React", "Node.js"],
     },
     {
@@ -182,8 +229,18 @@ function OurWork() {
         "Create an engaging game experience that is easy to start and playable with keyboard controls or mobile gestures.",
       solution:
         "A browser-based runner experience with character selection, lane changes, jumping, sliding and restart controls.",
-      capabilities: ["Character selection", "Lane switching", "Jump and slide controls", "Obstacle avoidance"],
-      stack: ["Interactive Web Game", "Browser Gameplay", "Keyboard Controls", "Mobile Gestures"],
+      capabilities: [
+        "Character selection",
+        "Lane switching",
+        "Jump and slide controls",
+        "Obstacle avoidance",
+      ],
+      stack: [
+        "Interactive Web Game",
+        "Browser Gameplay",
+        "Keyboard Controls",
+        "Mobile Gestures",
+      ],
     },
     {
       id: "apex-forge-gym",
@@ -200,14 +257,24 @@ function OurWork() {
         "Present gym programs, membership information and club facilities in one clear, engaging website experience.",
       solution:
         "A responsive athletic-club website with program sections, gallery, class information, membership plans, BMI calculator and free-session form.",
-      capabilities: ["Training programs and classes", "Trainer and facility showcase", "Membership plans", "BMI calculator and free-trial form"],
-      stack: ["Responsive Web Design", "Interactive UI", "BMI Calculator", "Netlify Hosting"],
+      capabilities: [
+        "Training programs and classes",
+        "Trainer and facility showcase",
+        "Membership plans",
+        "BMI calculator and free-trial form",
+      ],
+      stack: [
+        "Responsive Web Design",
+        "Interactive UI",
+        "BMI Calculator",
+        "Netlify Hosting",
+      ],
     },
   ];
 
   const visibleProjects = projects.filter(
     (project) =>
-      activeCategory === "all" || project.category.includes(activeCategory)
+      activeCategory === "all" || project.category.includes(activeCategory),
   );
 
   return (
@@ -227,15 +294,13 @@ function OurWork() {
 
               <h1 className="font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface max-w-4xl tracking-tight">
                 Exploring Digital Solutions Through
-                <span className="text-blue-500 font-semibold">
-                  {" "}Projects.
-                </span>
+                <span className="text-blue-500 font-semibold"> Projects.</span>
               </h1>
 
               <p className="font-body-lg text-body-lg text-on-surface-variant max-w-3xl mt-6">
-                Explore selected TRIONCE projects and illustrative concepts across web
-                development, e-commerce, cloud platforms, healthcare, AI
-                automation, industrial IoT and property technology. Each
+                Explore selected TRIONCE projects and illustrative concepts
+                across web development, e-commerce, cloud platforms, healthcare,
+                AI automation, industrial IoT and property technology. Each
                 project highlights a practical digital experience and the
                 technologies used or considered for it.
               </p>
@@ -243,7 +308,10 @@ function OurWork() {
               <div className="w-full grid grid-cols-1 sm:grid-cols-3 gap-4 lg:gap-6 mt-14">
                 {[
                   ["Discovery", "Understand business goals and user needs"],
-                  ["Design & Build", "Create practical, scalable digital products"],
+                  [
+                    "Design & Build",
+                    "Create practical, scalable digital products",
+                  ],
                   ["Improve", "Iterate through feedback and testing"],
                 ].map(([title, text]) => (
                   <div
@@ -284,7 +352,8 @@ function OurWork() {
               <div className="hidden lg:flex items-center gap-2 text-on-surface-variant font-label-sm text-label-sm shrink-0">
                 <span className="w-2 h-2 rounded-full bg-secondary"></span>
                 <span aria-live="polite">
-                  Showing {visibleProjects.length} {visibleProjects.length === 1 ? "project" : "projects"}
+                  Showing {visibleProjects.length}{" "}
+                  {visibleProjects.length === 1 ? "project" : "projects"}
                 </span>
               </div>
             </div>
@@ -308,11 +377,21 @@ function OurWork() {
                         />
                       ) : (
                         <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-6 bg-linear-to-br from-slate-950 via-indigo-950 to-slate-800 text-white">
-                          <span className="material-symbols-outlined text-5xl mb-3">sports_esports</span>
-                          <span className="text-xs tracking-[0.25em] text-indigo-200 mb-3">STUDENTS UNITE</span>
-                          <span className="text-2xl sm:text-3xl font-bold leading-tight">द जंतर मंतर रन</span>
-                          <span className="mt-2 text-xs sm:text-sm tracking-widest text-indigo-200">THE JANTAR MANTAR RUN</span>
-                          <span className="mt-5 px-5 py-2 rounded-full border border-white/60 text-sm font-semibold">PLAY GAME ↗</span>
+                          <span className="material-symbols-outlined text-5xl mb-3">
+                            sports_esports
+                          </span>
+                          <span className="text-xs tracking-[0.25em] text-indigo-200 mb-3">
+                            STUDENTS UNITE
+                          </span>
+                          <span className="text-2xl sm:text-3xl font-bold leading-tight">
+                            द जंतर मंतर रन
+                          </span>
+                          <span className="mt-2 text-xs sm:text-sm tracking-widest text-indigo-200">
+                            THE JANTAR MANTAR RUN
+                          </span>
+                          <span className="mt-5 px-5 py-2 rounded-full border border-white/60 text-sm font-semibold">
+                            PLAY GAME ↗
+                          </span>
                         </div>
                       )}
                       <div className="absolute inset-0 bg-linear-to-t from-slate-950/60 via-transparent to-transparent pointer-events-none" />
@@ -321,7 +400,9 @@ function OurWork() {
                           {project.label}
                         </span>
                         <span className="px-2.5 py-1 rounded bg-slate-950/80 text-white text-xs backdrop-blur-sm">
-                          {project.demoUrl ? "Live Project" : "Illustrative Concept"}
+                          {project.demoUrl
+                            ? "Live Project"
+                            : "Illustrative Concept"}
                         </span>
                       </div>
                     </div>
@@ -331,10 +412,15 @@ function OurWork() {
                     <div>
                       <div className="flex items-center justify-between gap-4 mb-3">
                         <span className="font-label-sm text-label-sm text-secondary uppercase tracking-wider font-semibold">
-                          {project.demoUrl ? "TRIONCE LIVE PROJECT" : "TRIONCE PROJECT CONCEPT"} {project.number}
+                          {project.demoUrl
+                            ? "TRIONCE LIVE PROJECT"
+                            : "TRIONCE PROJECT CONCEPT"}{" "}
+                          {project.number}
                         </span>
                         <span className="font-label-sm text-label-sm text-on-surface-variant">
-                          {project.demoUrl ? "Deployed website" : "Example use case"}
+                          {project.demoUrl
+                            ? "Deployed website"
+                            : "Example use case"}
                         </span>
                       </div>
 
@@ -380,7 +466,11 @@ function OurWork() {
                         </div>
                         <div className="bg-surface-container p-4 rounded-lg">
                           <h3 className="font-label-sm text-label-sm text-on-surface font-semibold mb-2">
-                            {project.id === "apex-forge-gym" ? "Platform & highlights" : project.demoUrl ? "Technology stack" : "Example technologies"}
+                            {project.id === "apex-forge-gym"
+                              ? "Platform & highlights"
+                              : project.demoUrl
+                                ? "Technology stack"
+                                : "Example technologies"}
                           </h3>
                           <div className="flex flex-wrap gap-1.5">
                             {project.stack.map((item) => (
